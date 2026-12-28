@@ -11,7 +11,8 @@
     "preview": "astro preview",
     "astro": "astro",
     "check": "astro check",
-    "test": "playwright test"
+    "test": "playwright test",
+    "deploy": "astro build && cf deploy dist"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.3",
@@ -26,6 +27,7 @@
     "@playwright/test": "^1.49.0",
     "@tailwindcss/vite": "^4.0.0",
     "@types/node": "^26.1.1",
+    "cf": "^1.4.0",
     "prettier": "^3.9.6",
     "prettier-plugin-astro": "^1.0.0",
     "ttf2woff2": "^8.0.1",
