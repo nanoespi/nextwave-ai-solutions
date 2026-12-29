@@ -7,21 +7,28 @@ import Arrow from '../ui/Arrow.astro';
   <div class="hero-main">
     <div class="hero-copy">
       <p class="eyebrow hero-eyebrow">
-        <span></span> A company built to build.
+        <span></span> Expertise. Amplified.
       </p>
       <h1 id="hero-title">
-        Expertise.
+        You know your business.
         <br />
-        <span>Amplified.</span>
+        <span>We'll help AI make it better.</span>
       </h1>
       <p class="hero-description">
-        We build and operate businesses at the intersection of deep industry knowledge and emerging
-        technology.
+        Naerix helps businesses in Jonesboro and Northeast Arkansas use AI to handle calls,
+        follow-ups, paperwork, and the other work that fills up your day. We start by learning how
+        you work, then build what makes sense for you.
       </p>
-      <a class="button-link" href="#businesses">
-        Explore our businesses
-        <Arrow direction="down" />
-      </a>
+      <div class="hero-actions">
+        <a class="button-link" href="/contact/">
+          Talk to us about AI
+          <Arrow />
+        </a>
+        <a class="text-link" href="/services/">
+          <span>See how we can help</span>
+          <Arrow />
+        </a>
+      </div>
     </div>
     <div class="hero-art">
       <Sculpture />
@@ -29,9 +36,9 @@ import Arrow from '../ui/Arrow.astro';
   </div>
   <div class="hero-bottom">
     <span class="eyebrow">Human expertise × Intelligent technology</span>
-    <a href="#businesses" class="scroll-cue eyebrow">
-      Discover Naerix
-      <Arrow direction="down" />
+    <a href="/services/" class="scroll-cue eyebrow">
+      See how we can help
+      <Arrow />
     </a>
   </div>
 </section>
@@ -63,21 +70,28 @@ import Arrow from '../ui/Arrow.astro';
     background: var(--accent);
   }
   h1 {
-    font-size: clamp(66px, 8.05vw, 116px);
-    letter-spacing: -0.078em;
-    line-height: 0.99;
+    font-size: clamp(40px, 4.8vw, 68px);
+    letter-spacing: -0.055em;
+    line-height: 1.05;
     font-weight: 500;
-    margin-left: -6px;
+    margin-left: -4px;
+    max-width: 640px;
   }
   h1 > span {
     color: #a8ae9b;
   }
   .hero-description {
-    max-width: 367px;
+    max-width: 460px;
     font-size: 15px;
     line-height: 1.8;
     color: var(--ink-muted);
     margin: 32px 0 32px;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 18px 28px;
   }
   .hero-art {
     width: calc(100% + 36px);
@@ -117,7 +131,7 @@ import Arrow from '../ui/Arrow.astro';
       min-height: 580px;
     }
     h1 {
-      font-size: 8.9vw;
+      font-size: 6.2vw;
     }
     .hero-art {
       width: calc(100% + 25px);
@@ -135,8 +149,8 @@ import Arrow from '../ui/Arrow.astro';
       font-size: 10px;
     }
     h1 {
-      font-size: clamp(63px, 16vw, 105px);
-      margin-left: -3px;
+      font-size: clamp(36px, 9.4vw, 52px);
+      margin-left: -2px;
     }
     .hero-description {
       margin-block: 25px;

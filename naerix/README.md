@@ -1,4 +1,4 @@
-# Naerix portfolio website — version 2
+# Naerix portfolio website, version 2
 
 An independent Astro application for the Naerix parent brand, created with Mason's web design skill. [Design direction, seed, and content decisions](DESIGN_DIRECTION.md).
 
@@ -19,9 +19,10 @@ Open **http://127.0.0.1:4322**. The original root app retains its original comma
 
 | Route | Content |
 | --- | --- |
-| `/` | Parent-company homepage, businesses, approach, and values |
-| `/about/` | Company story, values, and founders (two slots are still labeled placeholders) |
-| `/contact/` | Proposed contact addresses, labeled as coming soon |
+| `/` | AI services homepage for Jonesboro and Northeast Arkansas businesses |
+| `/services/` | Service details, how it works, and common questions |
+| `/about/` | Company story, values, and founders |
+| `/contact/` | Contact page. A working inbox or form is not published yet. |
 | `/talkabo/` | Talkabo product page, styled after and linking to talkabo.app (`/catherine-ai/` redirects here) |
 | `/brickwise/` | Copper facilities-management coming-soon announcement |
 | Unknown paths | Branded 404 recovery page |
@@ -34,12 +35,12 @@ Jonesboro Sage links to its public domain in a new tab. Its design reference is 
 src/
   components/
     layout/     BaseLayout, Header, Footer
-    sections/   Hero, Businesses, Approach, Values, ComingSoon
+    sections/   Hero, Problem, WhatWeDo, HowItWorks, AiFitsAnywhere, WhyNaerix, BuiltByNaerix, FinalCta, Values, ComingSoon, Businesses, Approach
     ui/         Arrow, Logo, BusinessArt, TalkaboBubbles
     motion/     Sculpture
   data/         businesses.json, founders.json, nav.json
   lib/          Shared sculpture projection and geometry
-  pages/        index, about, contact, talkabo, brickwise, 404
+  pages/        index, services, about, contact, talkabo, brickwise, 404
   styles/       tokens.css, global.css
 public/
   fonts/        Existing licensed fonts and compressed WOFF2 copies
@@ -94,4 +95,4 @@ The earlier Cloudflare Pages project, also named `nextwave-ai-solutions`, used m
 
 ## Later content
 
-Replace the two remaining founder placeholders in `src/data/founders.json` with approved content. Confirm and activate the proposed contact mailboxes. Extend the Brickwise page when its content is ready. Custom social sharing artwork remains separate work. Build output is `naerix/dist/`.
+Confirm a working contact method before adding email addresses, a form, or booking links. Extend the Brickwise page when its content is ready. Custom social sharing artwork remains separate work. Build output is `naerix/dist/`.

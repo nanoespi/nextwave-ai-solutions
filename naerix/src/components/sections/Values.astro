@@ -1,8 +1,9 @@
 ---
 interface Props {
   full?: boolean;
+  index?: string;
 }
-const { full = false } = Astro.props;
+const { full = false, index = '03' } = Astro.props;
 const values = [
   {
     title: 'Craftsmanship.',
@@ -30,7 +31,7 @@ const values = [
 >
   <div class="values-intro">
     <p class="section-label eyebrow">
-      <span class="index">03 /</span> What we stand for
+      <span class="index">{index} /</span> What we stand for
     </p>
     <h2 class="section-heading" id="values-title">
       Our common

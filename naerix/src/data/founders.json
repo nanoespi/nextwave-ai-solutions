@@ -1,6 +1,21 @@
 [
-  { "name": null },
-  { "name": null },
+  {
+    "name": "Jeremy Terrell",
+    "role": "Founding Partner & Director of Product Expansion",
+    "image": "/images/jeremy-terrell.webp",
+    "bio": [
+      "Jeremy Terrell is a founding partner at Naerix and leads NAERIX Brickwise, its facilities management business. He has spent more than 20 years running facilities and property operations, including the Chicago Board of Trade, the Bank One building in Chicago, the IBM complex in Owego, New York, and a MetLife headquarters in Troy, New York, where he handled full facilities management.",
+      "He built and owned a cleaning company in Jonesboro, Arkansas, that grew to more than 200 employees, and he ran a citywide cleaning operation in Colorado Springs. He also spent 18 years in construction, working with some of the largest contractors in his area. That experience shapes how Brickwise works: people who know buildings lead, and technology keeps every request and repair organized."
+    ]
+  },
+  {
+    "name": "Mason Clark",
+    "role": "Founding Partner & Director of Analytics & Insights",
+    "image": "/images/mason-clark.webp",
+    "bio": [
+      "Born into a family of entrepreneurs, Mason has had a lifelong passion for developing small businesses. He's worked in real estate, logistics, and construction, and is a Google certified Data Analyst and has spent 1000+ hours building data systems with AI for Northeast Arkansas. This combination of skills and experiences offers an unparalleled ability to understand an industry broadly and produce cutting edge solutions."
+    ]
+  },
   {
     "name": "Nano Espinoza",
     "role": "Founding Partner & Systems Architect",

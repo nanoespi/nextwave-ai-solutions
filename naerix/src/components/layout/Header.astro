@@ -3,6 +3,10 @@ import Logo from '../ui/Logo.astro';
 import Arrow from '../ui/Arrow.astro';
 import nav from '../../data/nav.json';
 const path = Astro.url.pathname.replace(/\/$/, '');
+const isCurrent = (href: string) => {
+  if (href.includes('#')) return false;
+  return path === href.replace(/\/$/, '');
+};
 ---
 
 <header class="site-header">
@@ -10,17 +14,17 @@ const path = Astro.url.pathname.replace(/\/$/, '');
     <a href="/" aria-label="Naerix home" class="brand">
       <Logo />
     </a>
-    <span class="header-note eyebrow">Ideas into enterprises.</span>
+    <span class="header-note eyebrow">Jonesboro, Arkansas</span>
     <nav aria-label="Main navigation" class="desktop-nav">
       {nav.map((item) => (
-        <a
-          href={item.href}
-          aria-current={path === item.href.replace(/\/$/, '') ? 'page' : undefined}
-        >
+        <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
           {item.label}
           {item.label === 'Contact' && <Arrow />}
         </a>
       ))}
+      <a class="header-cta" href="/contact/">
+        Talk to us about AI
+      </a>
     </nav>
     <details class="mobile-menu">
       <summary>
@@ -38,7 +42,11 @@ const path = Astro.url.pathname.replace(/\/$/, '');
             <Arrow />
           </a>
         ))}
-        <p class="eyebrow">Independent thinking. Shared ambition.</p>
+        <a class="mobile-cta" href="/contact/">
+          Talk to us about AI
+          <Arrow />
+        </a>
+        <p class="eyebrow">Expertise. Amplified.</p>
       </nav>
     </details>
   </div>
@@ -53,7 +61,7 @@ const path = Astro.url.pathname.replace(/\/$/, '');
     min-height: 104px;
     display: flex;
     align-items: center;
-    gap: 38px;
+    gap: 28px;
   }
   .brand {
     flex-shrink: 0;
@@ -61,48 +69,71 @@ const path = Astro.url.pathname.replace(/\/$/, '');
     padding: 12px 0;
   }
   .header-note {
-    padding-left: 32px;
+    padding-left: 24px;
     border-left: 1px solid var(--rule);
     color: var(--ink-subtle);
     font-size: 10px;
     letter-spacing: 0.07em;
+    white-space: nowrap;
   }
   .desktop-nav {
     display: flex;
-    gap: 30px;
+    gap: 18px;
     margin-left: auto;
     align-items: center;
   }
   .desktop-nav a {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
     min-height: 44px;
     font-size: 12px;
     color: var(--ink-muted);
     transition: color 160ms;
+    white-space: nowrap;
   }
   .desktop-nav a:hover,
   .desktop-nav a[aria-current] {
     color: var(--ink);
   }
-  .desktop-nav a:last-child {
+  .desktop-nav a:nth-last-child(2) {
     color: var(--ink);
-    margin-left: 12px;
+    margin-left: 4px;
   }
   .desktop-nav :global(svg) {
     width: 14px;
     height: 14px;
   }
+  .header-cta {
+    margin-left: 8px;
+    padding: 12px 16px;
+    background: var(--ink);
+    color: var(--surface) !important;
+    font-weight: 550;
+  }
+  .header-cta:hover {
+    background: var(--accent);
+  }
   .mobile-menu {
     display: none;
   }
-  @media (max-width: 1120px) {
+  @media (max-width: 1280px) {
     .header-note {
       display: none;
     }
   }
-  @media (max-width: 740px) {
+  @media (max-width: 1100px) {
+    .desktop-nav {
+      gap: 12px;
+    }
+    .desktop-nav a {
+      font-size: 11px;
+    }
+    .header-cta {
+      padding: 10px 12px;
+    }
+  }
+  @media (max-width: 900px) {
     .header-inner {
       min-height: 88px;
       justify-content: space-between;
@@ -156,8 +187,8 @@ const path = Astro.url.pathname.replace(/\/$/, '');
       display: flex;
       align-items: center;
       gap: 22px;
-      padding-block: 23px;
-      font-size: 23px;
+      padding-block: 18px;
+      font-size: 22px;
       border-bottom: 1px solid var(--rule);
     }
     .mobile-menu nav a .eyebrow {
@@ -167,6 +198,9 @@ const path = Astro.url.pathname.replace(/\/$/, '');
     .mobile-menu nav :global(svg) {
       width: 18px;
       margin-left: auto;
+    }
+    .mobile-cta {
+      color: var(--accent);
     }
     .mobile-menu nav p {
       color: var(--ink-subtle);
@@ -201,7 +235,7 @@ const path = Astro.url.pathname.replace(/\/$/, '');
       if (!menu.contains(document.activeElement)) menu.open = false;
     });
   });
-  matchMedia('(min-width: 741px)').addEventListener('change', (event) => {
+  matchMedia('(min-width: 901px)').addEventListener('change', (event) => {
     if (!event.matches || !menu) return;
     const active = document.activeElement;
     const focusWasInside = active instanceof HTMLElement && menu.contains(active);

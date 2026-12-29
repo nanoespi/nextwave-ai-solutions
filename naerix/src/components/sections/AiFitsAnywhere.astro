@@ -1,0 +1,172 @@
+---
+import Arrow from '../ui/Arrow.astro';
+const examples = [
+  {
+    title: 'Contractors and trades.',
+    description:
+      'Responding to new job inquiries, following up on estimates, and scheduling appointments.',
+  },
+  {
+    title: 'Property managers.',
+    description:
+      'Logging tenant requests, answering routine questions, and keeping maintenance paperwork organized.',
+  },
+  {
+    title: 'Medical and dental offices.',
+    description:
+      'Handling appointment requests and reminders, collecting intake forms, and keeping private information protected.',
+  },
+  {
+    title: 'Restaurants.',
+    description:
+      'Answering common questions about hours and menus, managing reservations, and reporting on sales.',
+  },
+  {
+    title: 'Retail.',
+    description:
+      'Answering questions about products and store policies, and keeping track of customer feedback.',
+  },
+  {
+    title: 'Professional services.',
+    description:
+      'Collecting new client information, scheduling meetings, and drafting routine documents for your review.',
+  },
+];
+---
+
+<section id="ai-fits-anywhere" class="fits shell" aria-labelledby="fits-title" tabindex="-1">
+  <div class="fits-heading">
+    <p class="section-label eyebrow">
+      <span class="index">04 /</span> AI fits anywhere
+    </p>
+    <div>
+      <h2 id="fits-title" class="section-heading">
+        If your business has work that repeats,{' '}
+        <span>AI has a place in it.</span>
+      </h2>
+      <p>
+        AI isn't just for tech companies. Every business has calls to return, paperwork to file, and
+        details to track. Here's what that looks like in a few industries we know well.
+      </p>
+    </div>
+  </div>
+  <article class="featured">
+    <p class="eyebrow">Featured example: Facilities and buildings (NAERIX Brickwise)</p>
+    <h3>NAERIX Brickwise</h3>
+    <p>
+      Our founding partner Jeremy Terrell has spent more than 20 years running facilities, from the
+      Chicago Board of Trade to a MetLife headquarters. Through NAERIX Brickwise, we're bringing
+      those methods together with AI to help building owners run their facilities differently:
+      tracking every request and repair, planning maintenance before something breaks, and keeping
+      vendors and paperwork organized. We teach owners and their teams how to use these methods so
+      the results last.
+    </p>
+    <a class="text-link" href="/brickwise/">
+      <span>Learn about NAERIX Brickwise</span>
+      <Arrow />
+    </a>
+  </article>
+  <div class="example-grid">
+    {examples.map((example) => (
+      <article>
+        <h3>{example.title}</h3>
+        <p>{example.description}</p>
+      </article>
+    ))}
+  </div>
+  <p class="fits-close">
+    Don't see your industry here? That's the point. Tell us how your business runs, and we'll show
+    you where AI fits.
+  </p>
+</section>
+<style>
+  .fits {
+    padding-block: 110px 90px;
+  }
+  .fits-heading {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 38px;
+    padding-bottom: 48px;
+  }
+  .section-label {
+    padding-top: 8px;
+  }
+  .section-heading span {
+    color: var(--ink-subtle);
+  }
+  .fits-heading p:not(.section-label) {
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--ink-muted);
+    margin-top: 24px;
+    max-width: 620px;
+  }
+  .featured {
+    border-top: 1px solid var(--rule-strong);
+    padding: 32px 0 40px;
+  }
+  .featured > .eyebrow {
+    color: var(--copper);
+    font-size: 10px;
+  }
+  .featured h3 {
+    margin-top: 16px;
+    font-size: clamp(28px, 3vw, 42px);
+    letter-spacing: -0.05em;
+  }
+  .featured > p:not(.eyebrow) {
+    margin-top: 18px;
+    max-width: 760px;
+    font-size: 15px;
+    line-height: 1.85;
+    color: var(--ink-muted);
+  }
+  .featured .text-link {
+    margin-top: 18px;
+  }
+  .example-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 28px;
+  }
+  .example-grid article {
+    padding: 26px 0;
+    border-top: 1px solid var(--rule);
+  }
+  .example-grid h3 {
+    font-size: 18px;
+    letter-spacing: -0.03em;
+  }
+  .example-grid p {
+    margin-top: 10px;
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--ink-muted);
+  }
+  .fits-close {
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: 1px solid var(--rule);
+    font-size: 18px;
+    letter-spacing: -0.03em;
+    max-width: 720px;
+  }
+  @media (max-width: 1040px) {
+    .example-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 740px) {
+    .fits {
+      padding-block: 70px 60px;
+    }
+    .fits-heading {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+    .example-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

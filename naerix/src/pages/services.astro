@@ -1,0 +1,257 @@
+---
+import BaseLayout from '../components/layout/BaseLayout.astro';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+import HowItWorks from '../components/sections/HowItWorks.astro';
+import FinalCta from '../components/sections/FinalCta.astro';
+import Arrow from '../components/ui/Arrow.astro';
+import services from '../data/services.json';
+
+const faqs = [
+  {
+    question: 'Do I need to know anything about AI?',
+    answer:
+      "No. You just need to know your business. Tell us how things work now and where you'd like help.",
+  },
+  {
+    question: 'Do I have to replace the software I already use?',
+    answer:
+      "Not necessarily. We'll start by looking at the tools you have and checking what can work with them.",
+  },
+  {
+    question: 'Does this mean replacing my staff?',
+    answer:
+      'Our starting point is the repetitive work your team has to do. The goal is to give you and your staff more time for customers and for the work that needs your judgment.',
+  },
+  {
+    question: 'What about private customer information?',
+    answer:
+      "Before we build anything, we'll go over what information the setup needs, which tools will handle it, and who should have access. For businesses that handle sensitive records, we'll review those requirements first and confirm whether a proposed tool is suitable.",
+  },
+  {
+    question: 'How much does it cost?',
+    answer:
+      "It depends on the work. After learning about your business, we'll give you a proposal with the scope and cost before we start.",
+  },
+  {
+    question: 'How long does setup take?',
+    answer:
+      "That depends on what we're building and the tools involved. We'll give you an expected timeline in our proposal.",
+  },
+];
+---
+
+<BaseLayout
+  title="AI Automation for Small Businesses in Arkansas | Naerix"
+  description="AI automation for small businesses in Arkansas. Naerix in Jonesboro can help with AI phone assistants, booking, paperwork, reporting, and staff training."
+>
+  <div id="top"></div>
+  <Header />
+  <main id="main" tabindex="-1">
+    <section class="services-hero shell" aria-labelledby="services-title">
+      <p class="eyebrow">Expertise. Amplified.</p>
+      <h1 id="services-title" class="page-heading">
+        AI consulting and automation
+        <br />
+        <span>for your business.</span>
+      </h1>
+      <p class="services-lead">
+        Whether you have a specific problem or you're just curious about AI, we can help. Here's a
+        closer look at the kinds of work we can do for businesses in Jonesboro and Northeast
+        Arkansas.
+      </p>
+      <a class="button-link" href="/contact/">
+        Talk to us about AI
+        <Arrow />
+      </a>
+      <nav class="jump-links" aria-label="Service sections">
+        {services.map((service) => (
+          <a href={`#${service.id}`}>{service.nav}</a>
+        ))}
+      </nav>
+    </section>
+
+    {services.map((service) => (
+      <section
+        id={service.id}
+        class="service-block shell"
+        aria-labelledby={`${service.id}-title`}
+        tabindex="-1"
+      >
+        <p class="section-label eyebrow">
+          <span class="index">{service.number} /</span> {service.title}
+        </p>
+        <h2 id={`${service.id}-title`}>{service.heading}</h2>
+        <p class="service-intro">{service.intro}</p>
+        <h3>What we can help with</h3>
+        <ul>
+          {service.help.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+        <p class="service-approach">
+          <strong>How we approach it:</strong> {service.approach}
+        </p>
+        <a class="text-link" href="/contact/">
+          <span>{service.cta}</span>
+          <Arrow />
+        </a>
+      </section>
+    ))}
+
+    <section class="service-block shell" aria-labelledby="other-title">
+      <h2 id="other-title">If your problem isn't on this list, ask us.</h2>
+      <p class="service-intro">
+        Almost any business can benefit from a closer look at its daily work. Tell us about the task
+        that frustrates you, and we'll talk about what could be done.
+      </p>
+    </section>
+
+    <HowItWorks showButton={false} index="07" />
+
+    <section class="faq shell" aria-labelledby="faq-title">
+      <p class="section-label eyebrow">
+        <span class="index">08 /</span> Common questions
+      </p>
+      <h2 id="faq-title" class="section-heading">
+        Questions we hear often.
+      </h2>
+      <div class="faq-list">
+        {faqs.map((item) => (
+          <article>
+            <h3>{item.question}</h3>
+            <p>{item.answer}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <FinalCta
+      heading="Let's find a good place to start."
+      body="Talk to us about AI and tell us about your business."
+    />
+  </main>
+  <Footer />
+</BaseLayout>
+<style>
+  .services-hero {
+    padding-block: 75px 70px;
+  }
+  .services-hero > .eyebrow {
+    color: var(--ink-muted);
+    font-size: 10px;
+  }
+  h1 {
+    margin-top: 36px;
+    font-size: clamp(42px, 6.2vw, 84px);
+  }
+  h1 span {
+    color: #a8ae9b;
+  }
+  .services-lead {
+    max-width: 640px;
+    margin-top: 28px;
+    font-size: 17px;
+    line-height: 1.8;
+    color: var(--ink-muted);
+  }
+  .services-hero .button-link {
+    margin-top: 32px;
+  }
+  .jump-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 22px;
+    margin-top: 42px;
+    padding-top: 24px;
+    border-top: 1px solid var(--rule);
+  }
+  .jump-links a {
+    font-size: 13px;
+    color: var(--ink-muted);
+    border-bottom: 1px solid var(--rule-strong);
+    padding-bottom: 3px;
+  }
+  .jump-links a:hover {
+    color: var(--ink);
+  }
+  .service-block {
+    padding-block: 56px;
+    border-top: 1px solid var(--rule);
+  }
+  .service-block h2 {
+    margin-top: 22px;
+    font-size: clamp(28px, 3.4vw, 46px);
+    letter-spacing: -0.045em;
+    max-width: 760px;
+  }
+  .service-intro,
+  .service-approach,
+  .service-block li,
+  .faq p {
+    font-size: 15px;
+    line-height: 1.85;
+    color: var(--ink-muted);
+  }
+  .service-intro {
+    margin-top: 18px;
+    max-width: 680px;
+  }
+  .service-block h3 {
+    margin-top: 28px;
+    font-size: 16px;
+    letter-spacing: -0.02em;
+  }
+  .service-block ul {
+    margin: 14px 0 0;
+    padding-left: 18px;
+    max-width: 680px;
+  }
+  .service-block li + li {
+    margin-top: 8px;
+  }
+  .service-approach {
+    margin-top: 24px;
+    max-width: 680px;
+  }
+  .service-approach strong {
+    color: var(--ink);
+    font-weight: 550;
+  }
+  .service-block .text-link {
+    margin-top: 16px;
+  }
+  .faq {
+    padding-block: 80px 40px;
+  }
+  .faq h2 {
+    margin-top: 28px;
+  }
+  .faq-list {
+    margin-top: 36px;
+  }
+  .faq article {
+    padding: 24px 0;
+    border-top: 1px solid var(--rule);
+  }
+  .faq h3 {
+    font-size: 20px;
+    letter-spacing: -0.03em;
+  }
+  .faq p {
+    margin-top: 10px;
+    max-width: 720px;
+  }
+  @media (max-width: 740px) {
+    .services-hero {
+      padding-block: 46px 48px;
+    }
+    h1 {
+      font-size: clamp(36px, 9vw, 52px);
+    }
+    .service-block,
+    .faq {
+      padding-block: 42px;
+    }
+  }
+</style>

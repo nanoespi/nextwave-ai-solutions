@@ -1,6 +1,8 @@
 [
-  { "label": "Our businesses", "href": "/#businesses" },
-  { "label": "Our approach", "href": "/#approach" },
+  { "label": "Services", "href": "/services/" },
+  { "label": "AI fits anywhere", "href": "/#ai-fits-anywhere" },
+  { "label": "How it works", "href": "/#how-it-works" },
   { "label": "About", "href": "/about/" },
+  { "label": "Built by Naerix", "href": "/#built-by-naerix" },
   { "label": "Contact", "href": "/contact/" }
 ]

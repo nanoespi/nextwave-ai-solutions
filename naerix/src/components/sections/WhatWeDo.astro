@@ -1,0 +1,104 @@
+---
+import Arrow from '../ui/Arrow.astro';
+import services from '../../data/services.json';
+---
+
+<section id="what-we-do" class="what-we-do shell" aria-labelledby="what-we-do-title" tabindex="-1">
+  <div class="what-heading">
+    <p class="section-label eyebrow">
+      <span class="index">02 /</span> What we can help with
+    </p>
+    <div>
+      <h2 id="what-we-do-title" class="section-heading">
+        AI for the work
+        <br />
+        <span>you do every day.</span>
+      </h2>
+      <p>
+        We can help with one task or several. Every setup starts with your business and the tools
+        you already use.
+      </p>
+    </div>
+  </div>
+  <div class="service-grid">
+    {services.map((service) => (
+      <article>
+        <span class="eyebrow">{service.number}</span>
+        <h3>{service.title}</h3>
+        <p>{service.summary}</p>
+      </article>
+    ))}
+  </div>
+  <a class="text-link" href="/services/">
+    <span>Explore our services</span>
+    <Arrow />
+  </a>
+</section>
+<style>
+  .what-we-do {
+    padding-block: 40px 100px;
+  }
+  .what-heading {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 38px;
+    padding-bottom: 48px;
+  }
+  .section-label {
+    padding-top: 8px;
+  }
+  .section-heading span {
+    color: var(--ink-subtle);
+  }
+  .what-heading p:not(.section-label) {
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--ink-muted);
+    margin-top: 26px;
+    max-width: 520px;
+  }
+  .service-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 28px;
+  }
+  .service-grid article {
+    padding: 28px 0 32px;
+    border-top: 1px solid var(--rule-strong);
+  }
+  .service-grid .eyebrow {
+    color: var(--accent);
+    font-size: 10px;
+  }
+  h3 {
+    margin-top: 16px;
+    font-size: 22px;
+    letter-spacing: -0.04em;
+  }
+  article p {
+    margin-top: 12px;
+    font-size: 13px;
+    line-height: 1.85;
+    color: var(--ink-muted);
+  }
+  .text-link {
+    margin-top: 28px;
+  }
+  @media (max-width: 1040px) {
+    .service-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 740px) {
+    .what-we-do {
+      padding-block: 20px 70px;
+    }
+    .what-heading {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+    .service-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

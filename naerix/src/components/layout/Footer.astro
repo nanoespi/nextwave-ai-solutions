@@ -8,19 +8,19 @@ import businesses from '../../data/businesses.json';
   <div class="shell">
     <div class="footer-top">
       <div class="footer-statement">
-        <span class="eyebrow">Independent thinking. Shared ambition.</span>
+        <span class="eyebrow">Expertise. Amplified.</span>
         <p>
-          Good businesses
+          AI help for
           <br />
-          start with people.
+          local businesses.
         </p>
         <a class="text-link" href="/contact/">
-          <span>Get to know Naerix</span>
+          <span>Talk to us about AI</span>
           <Arrow />
         </a>
       </div>
       <nav aria-label="Footer businesses">
-        <span class="eyebrow">Our businesses</span>
+        <span class="eyebrow">Built by Naerix</span>
         {businesses.map((b) => (
           <a
             href={b.href}
@@ -39,6 +39,7 @@ import businesses from '../../data/businesses.json';
       </nav>
       <nav aria-label="Footer company">
         <span class="eyebrow">Company</span>
+        <a href="/services/">Services</a>
         <a href="/about/">About Naerix</a>
         <a href="/about/#values">Our values</a>
         <a href="/about/#founders">Our founders</a>
@@ -53,6 +54,9 @@ import businesses from '../../data/businesses.json';
       <span>Expertise. Amplified.</span>
       <a href="#top">Back to top ↑</a>
     </div>
+    <p class="footer-legal">
+      Naerix is operated by Next Wave IA Solutions LLC, an Arkansas limited liability company.
+    </p>
   </div>
 </footer>
 <style>
@@ -106,6 +110,13 @@ import businesses from '../../data/businesses.json';
     gap: 20px;
     font-size: 10px;
     color: var(--ink-muted);
+  }
+  .footer-legal {
+    margin-top: 16px;
+    color: var(--ink-subtle);
+    font-size: 12px;
+    line-height: 1.7;
+    max-width: 520px;
   }
   @media (max-width: 740px) {
     .site-footer {

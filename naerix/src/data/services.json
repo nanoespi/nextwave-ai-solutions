@@ -1,0 +1,109 @@
+[
+  {
+    "id": "phone",
+    "number": "01",
+    "nav": "Phone help",
+    "title": "AI phone and receptionist help",
+    "heading": "Help with the calls you can't get to.",
+    "summary": "We can set up an AI assistant to answer calls, take messages, answer common questions, and pass callers to your team when needed.",
+    "intro": "When your team is busy with customers, the phone is easy to miss. We can set up an AI assistant to help answer calls based on the information and instructions you give us.",
+    "help": [
+      "Answering calls during busy hours, after hours, or when no one is available to pick up",
+      "Answering common questions about hours, location, and services",
+      "Taking messages and collecting details about what the caller needs",
+      "Requesting or booking appointments, where your calendar or booking system allows it",
+      "Passing calls to a person on your team according to rules you set"
+    ],
+    "approach": "We agree with you on what the assistant can answer, when it should hand off to a person, and how it should introduce itself as an AI assistant.",
+    "cta": "Ask about phone help"
+  },
+  {
+    "id": "follow-ups",
+    "number": "02",
+    "nav": "Follow-ups and booking",
+    "title": "Follow-up and booking automation",
+    "heading": "Keep in touch without keeping track of everything yourself.",
+    "summary": "We can help new inquiries get a prompt reply, send appointment reminders, and follow up on quotes.",
+    "intro": "A new customer sends a message. Another asks for a quote. A third needs to reschedule. We can set up these everyday steps to happen with less manual work.",
+    "help": [
+      "Sending an initial reply to website inquiries and new leads",
+      "Notifying your team when a new lead comes in",
+      "Reminding your team to follow up on quotes, or sending follow-ups you've approved",
+      "Scheduling appointments and sending reminders",
+      "Following up after a completed job and asking for feedback"
+    ],
+    "approach": "You decide what the messages say, when they go out, and which ones a person on your team should check first.",
+    "cta": "Ask about follow-ups and booking"
+  },
+  {
+    "id": "documents",
+    "number": "03",
+    "nav": "Documents and paperwork",
+    "title": "Document and paperwork automation",
+    "heading": "Spend less time on forms and filing.",
+    "summary": "We can help collect forms, pull details from documents, organize files, and move information between the tools you use.",
+    "intro": "Paperwork often means reading a document, pulling out a few details, and typing them somewhere else. We can help automate parts of that process.",
+    "help": [
+      "Collecting customer forms and checking for missing information",
+      "Pulling details from invoices, receipts, and other documents for someone to review",
+      "Naming, sorting, and saving files where your team can find them",
+      "Drafting routine documents, proposals, and reports for your review",
+      "Moving information between the software you already use, where those tools support it"
+    ],
+    "approach": "We'll go through a typical document with you and decide where a person still needs to check the work.",
+    "cta": "Ask about paperwork automation"
+  },
+  {
+    "id": "chat",
+    "number": "04",
+    "nav": "Customer service chat",
+    "title": "Customer service chat",
+    "heading": "Answer common questions on your website.",
+    "summary": "We can add a chat assistant to your website that answers common questions and collects customer requests for your team.",
+    "intro": "Your customers may visit your website when your office is closed, or ask your staff the same questions every day. We can set up a chat assistant that uses the information you provide.",
+    "help": [
+      "Answering questions about your services, hours, location, and policies",
+      "Helping visitors find the right information or service",
+      "Collecting contact details when someone wants to hear from your team",
+      "Helping visitors request an appointment",
+      "Handing conversations to your staff when a question needs a person"
+    ],
+    "approach": "You review the information the assistant uses, and we set limits on what it can discuss.",
+    "cta": "Ask about customer service chat"
+  },
+  {
+    "id": "reporting",
+    "number": "05",
+    "nav": "Reporting",
+    "title": "Reports from your own data",
+    "heading": "Get a clearer picture of your business.",
+    "summary": "We can help turn the information you already collect into clear reports, so you can see what's happening in your business.",
+    "intro": "Your sales, scheduling, and accounting tools may already hold useful information. Getting it into a form you can use is another matter.",
+    "help": [
+      "Bringing together information from spreadsheets and the software you use",
+      "Creating regular summaries of sales, jobs, appointments, or expenses",
+      "Setting up simple reports and dashboards",
+      "Watching for changes or missing information and alerting your team",
+      "Summarizing customer feedback so you can see common themes"
+    ],
+    "approach": "We start with the questions you want answered, then work out which data can answer them.",
+    "cta": "Ask about reporting"
+  },
+  {
+    "id": "training",
+    "number": "06",
+    "nav": "AI training",
+    "title": "AI training for you and your staff",
+    "heading": "Help your team use AI with confidence.",
+    "summary": "We can show your team how to use AI tools safely and practically in their daily work.",
+    "intro": "Not every business needs a custom system. Sometimes better results start with knowing how to use the AI tools that are already available.",
+    "help": [
+      "Introductory training on what AI can and can't do",
+      "Hands-on practice with tasks from your own business, such as writing emails, summarizing meetings, and organizing notes",
+      "Choosing tools that suit your team and your work",
+      "Setting clear rules for your staff about what business and customer information they can enter into AI tools"
+    ],
+    "approach": "We'll tailor the training to the people on your team and the work they actually do.",
+    "cta": "Ask about AI training"
+  }
+]

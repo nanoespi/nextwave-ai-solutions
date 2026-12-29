@@ -1,0 +1,126 @@
+---
+const problems = [
+  {
+    title: 'Repetitive tasks.',
+    description: 'Copying the same information from one place to another, again and again.',
+  },
+  {
+    title: 'Missed calls and new leads.',
+    description:
+      "The phone rings while you're with a customer or out on a job, and that caller tries someone else.",
+  },
+  {
+    title: 'Paperwork.',
+    description:
+      'Chasing forms, invoices, and documents, and typing their details into your system by hand.',
+  },
+  {
+    title: 'Scheduling.',
+    description: 'Going back and forth to set appointments and dealing with cancellations.',
+  },
+  {
+    title: 'Follow-ups.',
+    description:
+      'Quotes and inquiries waiting for a reply because no one had time to get back to them.',
+  },
+];
+---
+
+<section id="your-workday" class="problem shell" aria-labelledby="problem-title" tabindex="-1">
+  <div class="problem-heading">
+    <p class="section-label eyebrow">
+      <span class="index">01 /</span> Your workday
+    </p>
+    <div>
+      <h2 id="problem-title" class="section-heading">
+        Sound familiar?
+      </h2>
+      <p class="problem-intro">
+        Running a business already takes plenty of your attention. Then there's all the work around
+        the work.
+      </p>
+    </div>
+  </div>
+  <div class="problem-list">
+    {problems.map((item, index) => (
+      <article>
+        <span class="eyebrow">0{index + 1}</span>
+        <div>
+          <h3>{item.title}</h3>
+          <p>{item.description}</p>
+        </div>
+      </article>
+    ))}
+  </div>
+  <p class="problem-close">
+    Pick the one that bothers you most. That's a good place for us to start.
+  </p>
+</section>
+<style>
+  .problem {
+    padding-block: 110px 90px;
+  }
+  .problem-heading {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 38px;
+    padding-bottom: 48px;
+  }
+  .section-label {
+    padding-top: 8px;
+  }
+  .problem-intro {
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--ink-muted);
+    margin-top: 24px;
+    max-width: 560px;
+  }
+  .problem-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 40px;
+  }
+  .problem-list article {
+    display: flex;
+    gap: 22px;
+    padding: 28px 0;
+    border-top: 1px solid var(--rule);
+  }
+  .problem-list article > .eyebrow {
+    color: var(--ink-subtle);
+    font-size: 10px;
+    padding-top: 6px;
+  }
+  h3 {
+    font-size: 22px;
+    letter-spacing: -0.04em;
+  }
+  article p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--ink-muted);
+    margin-top: 10px;
+    max-width: 420px;
+  }
+  .problem-close {
+    margin-top: 36px;
+    padding-top: 24px;
+    border-top: 1px solid var(--rule);
+    font-size: 18px;
+    letter-spacing: -0.03em;
+  }
+  @media (max-width: 740px) {
+    .problem {
+      padding-block: 70px 60px;
+    }
+    .problem-heading {
+      grid-template-columns: 1fr;
+      gap: 28px;
+      padding-bottom: 32px;
+    }
+    .problem-list {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

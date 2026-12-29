@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-const pages = ['/', '/about/', '/contact/', '/talkabo/', '/brickwise/'];
+const pages = ['/', '/services/', '/about/', '/contact/', '/talkabo/', '/brickwise/'];
 
 for (const path of pages) {
   test(`${path} renders accessible content across desktop, tablet, and mobile`, async ({
@@ -35,26 +35,30 @@ for (const path of pages) {
   });
 }
 
-test('homepage takes visitors to both product pages and back to the parent company', async ({
-  page,
-}) => {
-  for (const product of [
-    { link: 'Discover Talkabo', path: '/talkabo/', status: 'Available now' },
-    { link: 'Discover Brickwise', path: '/brickwise/', status: 'Coming soon' },
-  ]) {
-    await page.goto('/');
-    await page.getByRole('link', { name: 'Explore our businesses', exact: true }).click();
-    await expect(page).toHaveURL(/#businesses$/);
-    await page.getByRole('link', { name: product.link, exact: true }).click();
-    await expect(page).toHaveURL(new RegExp(product.path + '$'));
-    await expect(page.locator('main').getByText(product.status, { exact: true })).toBeVisible();
-    await expect(page.locator('form, input, textarea, iframe')).toHaveCount(0);
-    await page.getByRole('link', { name: 'Meet the company behind it' }).click();
-    await expect(page).toHaveURL(/\/about\/$/);
-    await expect(
-      page.getByRole('heading', { name: 'People. Expertise. Possibility.' }),
-    ).toBeVisible();
-  }
+test('homepage presents the AI services offer and product pages still work', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('You know your business.');
+  await page.getByRole('link', { name: 'See how we can help', exact: true }).first().click();
+  await expect(page).toHaveURL(/\/services\/$/);
+  await expect(page.getByRole('heading', { level: 1 })).toContainText(
+    'AI consulting and automation',
+  );
+
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Learn about Talkabo', exact: true }).click();
+  await expect(page).toHaveURL(/\/talkabo\/$/);
+  await expect(page.locator('main').getByText('Available now', { exact: true })).toBeVisible();
+  await expect(page.locator('form, input, textarea, iframe')).toHaveCount(0);
+  await page.getByRole('link', { name: 'Meet the company behind it' }).click();
+  await expect(page).toHaveURL(/\/about\/$/);
+  await expect(
+    page.getByRole('heading', { name: 'People. Expertise. Possibility.' }),
+  ).toBeVisible();
+
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Learn about NAERIX Brickwise', exact: true }).click();
+  await expect(page).toHaveURL(/\/brickwise\/$/);
+  await expect(page.locator('main').getByText('Coming soon', { exact: true })).toBeVisible();
 });
 
 test('subsidiary links use the public domain and identify their new-tab behavior', async ({
@@ -76,28 +80,63 @@ test('the Talkabo page links to the live product in a new tab', async ({ page })
   await expect(visit).toHaveAttribute('rel', 'noopener noreferrer');
 });
 
-test('the About page introduces Nano Espinoza in the last founder slot', async ({ page }) => {
+test('the About page introduces Jeremy Terrell, Mason Clark, and Nano Espinoza', async ({
+  page,
+}) => {
   await page.goto('/about/#founders');
-  const card = page.locator('.founder').last();
-  await expect(card.getByRole('heading', { name: 'Nano Espinoza' })).toBeVisible();
+  const jeremy = page.locator('.founder').first();
+  await expect(jeremy.getByRole('heading', { name: 'Jeremy Terrell' })).toBeVisible();
   await expect(
-    card.getByText('Founding Partner & Systems Architect', { exact: true }),
+    jeremy.getByText('Founding Partner & Director of Product Expansion', { exact: true }),
   ).toBeVisible();
-  const portrait = card.getByRole('img', { name: 'Portrait of Nano Espinoza' });
+  const jeremyPortrait = jeremy.getByRole('img', { name: 'Portrait of Jeremy Terrell' });
+  await jeremyPortrait.scrollIntoViewIfNeeded();
+  await expect
+    .poll(() => jeremyPortrait.evaluate((img) => (img as HTMLImageElement).naturalWidth))
+    .toBeGreaterThan(0);
+
+  const mason = page.locator('.founder').nth(1);
+  await expect(mason.getByRole('heading', { name: 'Mason Clark' })).toBeVisible();
+  await expect(
+    mason.getByText('Founding Partner & Director of Analytics & Insights', { exact: true }),
+  ).toBeVisible();
+  await expect(
+    mason.getByText(
+      "Born into a family of entrepreneurs, Mason has had a lifelong passion for developing small businesses. He's worked in real estate, logistics, and construction, and is a Google certified Data Analyst and has spent 1000+ hours building data systems with AI for Northeast Arkansas. This combination of skills and experiences offers an unparalleled ability to understand an industry broadly and produce cutting edge solutions.",
+      { exact: true },
+    ),
+  ).toBeVisible();
+  const masonPortrait = mason.getByRole('img', { name: 'Portrait of Mason Clark' });
+  await masonPortrait.scrollIntoViewIfNeeded();
+  await expect
+    .poll(() => masonPortrait.evaluate((img) => (img as HTMLImageElement).naturalWidth))
+    .toBeGreaterThan(0);
+
+  const nano = page.locator('.founder').last();
+  await expect(nano.getByRole('heading', { name: 'Nano Espinoza' })).toBeVisible();
+  await expect(
+    nano.getByText('Founding Partner & Systems Architect', { exact: true }),
+  ).toBeVisible();
+  const portrait = nano.getByRole('img', { name: 'Portrait of Nano Espinoza' });
   await portrait.scrollIntoViewIfNeeded();
   await expect
     .poll(() => portrait.evaluate((img) => (img as HTMLImageElement).naturalWidth))
     .toBeGreaterThan(0);
+
+  await expect(page.getByText('01 / About Naerix')).toBeVisible();
+  await expect(page.getByText('02 / What we stand for')).toBeVisible();
+  await expect(page.getByText('03 / The founders')).toBeVisible();
 });
 
-test('founder and contact placeholders are clearly labeled and do not create fake functionality', async ({
-  page,
-}) => {
+test('contact does not invent a mailbox or form', async ({ page }) => {
   await page.goto('/about/#founders');
-  await expect(page.getByText('Founder name', { exact: true })).toHaveCount(2);
-  await expect(page.getByText('Biography coming soon.', { exact: true })).toHaveCount(2);
+  await expect(page.getByText('Founder name', { exact: true })).toHaveCount(0);
+  await expect(page.getByText('Biography coming soon.', { exact: true })).toHaveCount(0);
   await page.goto('/contact/');
-  await expect(page.getByText('Email address coming soon', { exact: true })).toHaveCount(2);
+  await expect(page.getByText('Email address coming soon')).toHaveCount(0);
+  await expect(page.getByText('hello@naerix.com')).toHaveCount(0);
+  await expect(page.getByText('investors@naerix.com')).toHaveCount(0);
+  await expect(page.getByText(/enquir/i)).toHaveCount(0);
   await expect(page.locator('a[href^="mailto:"], form, input')).toHaveCount(0);
 });
 
@@ -134,7 +173,7 @@ test('unknown pages show a usable recovery page', async ({ page }) => {
   expect(response?.status()).toBe(404);
   await expect(page.getByRole('heading', { name: 'A different direction.' })).toBeVisible();
   await page.getByRole('link', { name: 'Back to Naerix', exact: true }).click();
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Expertise\.\s*Amplified\./);
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('You know your business.');
 });
 
 test('content and mobile navigation work without JavaScript', async ({ browser }) => {
