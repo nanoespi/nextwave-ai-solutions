@@ -38,7 +38,7 @@ import BusinessArt from '../ui/BusinessArt.astro';
           target={b.external ? '_blank' : undefined}
           rel={b.external ? 'noopener noreferrer' : undefined}
         >
-          <BusinessArt brand={b.id as 'catherine' | 'brickwise' | 'sage'} />
+          <BusinessArt brand={b.id as 'talkabo' | 'brickwise' | 'sage'} />
         </a>
         <div class="business-copy">
           <span class="business-type eyebrow">{b.type}</span>
@@ -63,7 +63,7 @@ import BusinessArt from '../ui/BusinessArt.astro';
             <span>
               {b.external
                 ? 'Visit Jonesboro Sage'
-                : 'Discover ' + (b.id === 'catherine' ? 'Catherine AI' : 'Brickwise')}
+                : 'Discover ' + (b.id === 'talkabo' ? 'Talkabo' : 'Brickwise')}
             </span>
             <Arrow />
             {b.external && <span class="sr-only"> (opens in a new tab)</span>}
@@ -133,8 +133,8 @@ import BusinessArt from '../ui/BusinessArt.astro';
     border-radius: 50%;
     background: currentColor;
   }
-  .business--catherine .status {
-    color: var(--sage);
+  .business--talkabo .status {
+    color: var(--coral);
   }
   .business--brickwise .status {
     color: var(--copper);

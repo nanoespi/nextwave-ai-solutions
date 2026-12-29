@@ -25,8 +25,8 @@ The user's preference for dark, bold architectural design governs the result. On
 - **Register:** ambitious, deliberate, and precise. Specific descriptions replace invented scale, customer counts, financial results, launch dates, or founder credentials.
 - **Layout:** asymmetric editorial opening; a three-part business portfolio; a contrasting approach section; ruled values; a large original wordmark closing the page. Separate About, Contact, and product routes.
 - **Typography:** locally hosted Inter for display and body, native monospace for short labels. The original outlined Naerix logo is rendered from its unmodified SVG, cropped to the wordmark through an SVG viewport. Existing Xolonium supports the Brickwise endorsement.
-- **Palette:** near-black `#111210`, warm off-white `#EFEEE8`, olive-gray display accent, and a sparing `#D4FF3D` brand signal. Catherine uses sage; Brickwise uses copper; Jonesboro Sage preserves cream and deep sage, with Georgia editorial lettering.
-- **Geometry:** fine rules, open compositions, squared controls, no generic rounded card containers. The sculpture's faces use computed lighting shades; Catherine's sphere and Brickwise's planes use material shading.
+- **Palette:** near-black `#111210`, warm off-white `#EFEEE8`, olive-gray display accent, and a sparing `#D4FF3D` brand signal. Talkabo uses its own cream, deep teal, and coral, with Poppins type; Brickwise uses copper; Jonesboro Sage preserves cream and deep sage, with Georgia editorial lettering.
+- **Geometry:** fine rules, open compositions, squared controls, no generic rounded card containers. The sculpture's faces use computed lighting shades; Brickwise's planes use material shading. Talkabo keeps the rounded speech bubbles and pill button of its own brand.
 - **Imagery:** deterministic SVG/CSS artwork and the supplied logo. No stock founder portraits, invented product screenshots, or decorative business statistics.
 - **Motion:** the sculpture's actual geometry rotates once every 32 seconds, with projection, lighting, and face ordering shared between the server and browser. Updates are capped at 30 fps; no WebGL or new runtime dependency is needed. Pause/resume cancels rendering while paused, offscreen, or in a hidden tab. Reduced-motion users receive a static default and an explicit Play control. Without JavaScript, the artwork remains static and the control stays hidden.
 - **Responsive:** desktop side-by-side hero and three business features; stacked mobile content with native disclosure navigation. Keyboard focus survives skip navigation, fragment links, dismissal, and expansion to desktop navigation.
@@ -42,7 +42,7 @@ The app follows the existing languages and directory conventions: Astro static o
 
 ## Content decisions and intentional deferrals
 
-- Catherine AI: sage visual identity, mental wellness category, coming-soon announcement. No application, signup, medical claims, launch date, or functioning product mockup.
+- Talkabo (formerly shown as Catherine AI): the look, logo, and copy follow https://talkabo.app/. The page links to the live product and repeats its "not therapy" statement. No signup form, medical claims, or pricing on this site.
 - NAERIX Brickwise: copper architectural direction, facilities-management category, coming-soon announcement. The name follows Mason's current instruction.
 - Jonesboro Sage: brand treatment informed by the approved live public-data preview. The outbound link uses `https://jonesborosage.com`; the subsidiary's own preview/domain transition remains independent of this app.
 - Three illustrative founder slots. Replace with the actual number of founders and approved names, roles, portraits, and bios later.

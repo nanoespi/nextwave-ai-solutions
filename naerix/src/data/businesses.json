@@ -1,14 +1,14 @@
 [
   {
-    "id": "catherine",
+    "id": "talkabo",
     "number": "01",
-    "name": "Catherine AI",
+    "name": "Talkabo",
     "category": "Mental wellness",
     "type": "Software",
-    "status": "Coming soon",
-    "href": "/catherine-ai/",
+    "status": "Available now",
+    "href": "/talkabo/",
     "external": false,
-    "description": "A new direction in mental wellness. Thoughtfully building the connection between human understanding and artificial intelligence."
+    "description": "A place to talk through what is going on. An AI you can talk to about what is on your mind, whenever you need a moment."
   },
   {
     "id": "brickwise",

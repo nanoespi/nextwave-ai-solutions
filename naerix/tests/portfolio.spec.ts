@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-const pages = ['/', '/about/', '/contact/', '/catherine-ai/', '/brickwise/'];
+const pages = ['/', '/about/', '/contact/', '/talkabo/', '/brickwise/'];
 
 for (const path of pages) {
   test(`${path} renders accessible content across desktop, tablet, and mobile`, async ({
@@ -35,19 +35,19 @@ for (const path of pages) {
   });
 }
 
-test('homepage takes visitors to both announcement pages and back to the parent company', async ({
+test('homepage takes visitors to both product pages and back to the parent company', async ({
   page,
 }) => {
   for (const product of [
-    { link: 'Discover Catherine AI', path: '/catherine-ai/' },
-    { link: 'Discover Brickwise', path: '/brickwise/' },
+    { link: 'Discover Talkabo', path: '/talkabo/', status: 'Available now' },
+    { link: 'Discover Brickwise', path: '/brickwise/', status: 'Coming soon' },
   ]) {
     await page.goto('/');
     await page.getByRole('link', { name: 'Explore our businesses', exact: true }).click();
     await expect(page).toHaveURL(/#businesses$/);
     await page.getByRole('link', { name: product.link, exact: true }).click();
     await expect(page).toHaveURL(new RegExp(product.path + '$'));
-    await expect(page.locator('main').getByText('Coming soon', { exact: true })).toBeVisible();
+    await expect(page.locator('main').getByText(product.status, { exact: true })).toBeVisible();
     await expect(page.locator('form, input, textarea, iframe')).toHaveCount(0);
     await page.getByRole('link', { name: 'Meet the company behind it' }).click();
     await expect(page).toHaveURL(/\/about\/$/);
@@ -65,6 +65,15 @@ test('subsidiary links use the public domain and identify their new-tab behavior
   await expect(sage).toHaveAttribute('href', 'https://jonesborosage.com');
   await expect(sage).toHaveAttribute('target', '_blank');
   await expect(sage).toHaveAttribute('rel', 'noopener noreferrer');
+});
+
+test('the Talkabo page links to the live product in a new tab', async ({ page }) => {
+  await page.goto('/talkabo/');
+  await expect(page.getByRole('heading', { level: 1, name: 'Talkabo' })).toBeVisible();
+  const visit = page.getByRole('link', { name: 'Visit Talkabo (opens in a new tab)' });
+  await expect(visit).toHaveAttribute('href', 'https://talkabo.app/');
+  await expect(visit).toHaveAttribute('target', '_blank');
+  await expect(visit).toHaveAttribute('rel', 'noopener noreferrer');
 });
 
 test('founder and contact placeholders are clearly labeled and do not create fake functionality', async ({

@@ -9,6 +9,20 @@
   font-display: swap;
 }
 @font-face {
+  font-family: 'Poppins';
+  src: url('/fonts/Poppins-400.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Poppins';
+  src: url('/fonts/Poppins-500.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
   font-family: 'Xolonium';
   src: url('/fonts/Xolonium-Regular.woff2') format('woff2');
   font-style: normal;

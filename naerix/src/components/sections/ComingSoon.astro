@@ -1,31 +1,39 @@
 ---
 import Arrow from '../ui/Arrow.astro';
+import TalkaboBubbles from '../ui/TalkaboBubbles.astro';
 interface Props {
-  brand: 'catherine' | 'brickwise';
+  brand: 'talkabo' | 'brickwise';
 }
 const { brand } = Astro.props;
-const isCatherine = brand === 'catherine';
+const isTalkabo = brand === 'talkabo';
 ---
 
 <section class:list={['coming-soon', `coming-soon--${brand}`]} aria-labelledby="product-name">
   <div class="shell">
     <div class="product-top eyebrow">
       <a href="/#businesses">← Our businesses</a>
-      <span>A Naerix business / {isCatherine ? '01' : '02'}</span>
+      <span>A Naerix business / {isTalkabo ? '01' : '02'}</span>
     </div>
     <div class="product-main">
       <div class="product-copy">
         <p class="status eyebrow">
-          <span></span>Coming soon
+          <span></span>
+          {isTalkabo ? 'Available now' : 'Coming soon'}
         </p>
         <p class="product-category eyebrow">
-          {isCatherine ? 'Mental wellness' : 'Facilities management'}
+          {isTalkabo ? 'Mental wellness' : 'Facilities management'}
         </p>
         <h1 id="product-name">
-          {!isCatherine && <small>NAERIX</small>}
-          {isCatherine ? (
+          {!isTalkabo && <small>NAERIX</small>}
+          {isTalkabo ? (
             <>
-              Catherine<span class="ai">AI</span>
+              <img
+                class="talkabo-wordmark"
+                src="/images/talkabo-logo.webp"
+                alt="Talkabo"
+                width="900"
+                height="203"
+              />
             </>
           ) : (
             <>
@@ -34,11 +42,11 @@ const isCatherine = brand === 'catherine';
           )}
         </h1>
         <h2>
-          {isCatherine ? (
+          {isTalkabo ? (
             <>
-              A thoughtful new chapter
+              A place to talk through
               <br />
-              in mental wellness.
+              what is going on.
             </>
           ) : (
             <>
@@ -49,22 +57,39 @@ const isCatherine = brand === 'catherine';
           )}
         </h2>
         <p class="product-description">
-          {isCatherine
-            ? 'We’re building Catherine AI, a new mental wellness product. More to share soon.'
+          {isTalkabo
+            ? 'Talkabo is an AI you can talk to about what is on your mind, whenever you need it. A wellness tool for adults in the United States, not therapy.'
             : 'We’re building NAERIX Brickwise, a facilities management business bringing industry knowledge and modern technology together.'}
         </p>
-        <div class="announcement">
-          <span class="announcement-rule"></span>
-          <p class="eyebrow">Taking shape. Stay curious.</p>
-        </div>
+        {isTalkabo ? (
+          <a
+            class="talkabo-button"
+            href="https://talkabo.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Visit Talkabo
+            <Arrow />
+            <span class="sr-only"> (opens in a new tab)</span>
+          </a>
+        ) : (
+          <div class="announcement">
+            <span class="announcement-rule"></span>
+            <p class="eyebrow">Taking shape. Stay curious.</p>
+          </div>
+        )}
       </div>
       <div class="product-art" aria-hidden="true">
-        {isCatherine ? (
-          <div class="wellness-form">
-            <div class="wellness-halo"></div>
-            <div class="wellness-sphere"></div>
-            <div class="wellness-ground"></div>
-            <span class="art-note eyebrow">Human understanding. New possibilities.</span>
+        {isTalkabo ? (
+          <div class="talkabo-form">
+            <div class="talkabo-bubbles-wrap">
+              <TalkaboBubbles />
+            </div>
+            <div class="talkabo-quote">
+              <span class="quote-mark">“</span>
+              <p>Take your time.</p>
+              <p>There is room for whatever is on your mind.</p>
+            </div>
           </div>
         ) : (
           <div class="building-form">
@@ -113,8 +138,8 @@ const isCatherine = brand === 'catherine';
     </div>
     <div class="product-bottom">
       <span class="eyebrow">
-        {isCatherine
-          ? 'Considered from the beginning.'
+        {isTalkabo
+          ? 'Here when you need a moment.'
           : 'A considered approach to the places people depend on.'}
       </span>
       <a class="text-link" href="/about/">
@@ -126,12 +151,16 @@ const isCatherine = brand === 'catherine';
 </section>
 <style>
   .coming-soon {
-    --product-accent: #b9caab;
-    background: #1f2c23;
-    color: #e5eadd;
+    --product-accent: #155a60;
+    --product-rule: #155a6040;
+    --product-link-rule: #155a6080;
+    background: radial-gradient(circle at 12% 8%, #eb7b5b29 0, transparent 448px), #fff8f0;
+    color: #0f3b40;
   }
   .coming-soon--brickwise {
     --product-accent: #dbac88;
+    --product-rule: #ffffff21;
+    --product-link-rule: #ffffff50;
     background: #28221c;
     color: #f0e2d5;
   }
@@ -146,7 +175,7 @@ const isCatherine = brand === 'catherine';
     padding-block: 32px;
     color: var(--product-accent);
     font-size: 10px;
-    border-bottom: 1px solid #ffffff21;
+    border-bottom: 1px solid var(--product-rule);
   }
   .product-top a {
     padding-block: 10px;
@@ -184,14 +213,6 @@ const isCatherine = brand === 'catherine';
     line-height: 1;
     letter-spacing: -0.065em;
   }
-  h1 .ai {
-    font-family: var(--font-sans);
-    font-size: 17px;
-    letter-spacing: 0;
-    display: inline-block;
-    vertical-align: top;
-    margin: 18px 0 0 8px;
-  }
   .coming-soon--brickwise h1 {
     font-family: var(--font-sans);
     font-weight: 500;
@@ -203,7 +224,7 @@ const isCatherine = brand === 'catherine';
     letter-spacing: 0.07em;
     margin-bottom: 9px;
   }
-  h1 > span:not(.ai) {
+  h1 > span {
     color: var(--product-accent);
   }
   h2 {
@@ -218,6 +239,46 @@ const isCatherine = brand === 'catherine';
     font-size: 14px;
     line-height: 1.9;
     margin-top: 20px;
+  }
+  .coming-soon--talkabo h2,
+  .coming-soon--talkabo .product-description,
+  .talkabo-button,
+  .talkabo-quote {
+    font-family: 'Poppins', var(--font-sans);
+  }
+  .talkabo-wordmark {
+    width: min(100%, 440px);
+    height: auto;
+  }
+  .coming-soon--talkabo h2 {
+    font-size: clamp(28px, 2.9vw, 42px);
+    font-weight: 500;
+    line-height: 1.2;
+  }
+  .coming-soon--talkabo .product-description {
+    color: #3f5f62;
+    max-width: 440px;
+    font-size: 15px;
+  }
+  .talkabo-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 36px;
+    padding: 14px 24px;
+    border-radius: 999px;
+    background: #155a60;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 500;
+    transition: background 250ms var(--ease);
+  }
+  .talkabo-button:hover {
+    background: #0f3b40;
+  }
+  .talkabo-button :global(svg) {
+    width: 16px;
+    height: 16px;
   }
   .announcement {
     display: flex;
@@ -239,53 +300,47 @@ const isCatherine = brand === 'catherine';
     display: grid;
     align-items: center;
   }
-  .wellness-form {
+  .talkabo-form {
     position: relative;
-    height: 540px;
+    width: min(100%, 540px);
+    aspect-ratio: 1;
+    margin-inline: auto;
   }
-  .wellness-halo {
+  .talkabo-bubbles-wrap {
     position: absolute;
-    width: 350px;
-    height: 450px;
-    left: calc(50% - 175px);
-    top: 0;
-    border: 1px solid #afc39c55;
-    border-radius: 200px 200px 0 0;
+    width: 86%;
+    top: 2%;
+    left: 0;
   }
-  .wellness-halo::before {
-    content: '';
+  .talkabo-quote {
     position: absolute;
-    inset: 16px;
-    border: 1px solid #afc39c22;
-    border-radius: inherit;
+    right: 0;
+    bottom: 4%;
+    width: 66%;
+    padding: 9% 9% 10%;
+    background: #fffdf9;
+    color: #0f3b40;
+    border: 1px solid #155a6099;
+    border-radius: 45% 45% 42% 48% / 42% 48% 45% 44%;
+    box-shadow: 0 24px 60px #0f3b4024;
   }
-  .wellness-sphere {
-    position: absolute;
-    top: 100px;
-    left: calc(50% - 180px);
-    width: 360px;
-    height: 360px;
-    border-radius: 50%;
-    background: radial-gradient(
-      circle at 31% 25%,
-      #dde6c8 0%,
-      #abbc91 26%,
-      #7e9464 48%,
-      #425b3b 73%,
-      #253728 93%
-    );
-    box-shadow: inset -14px -20px 45px #15251950;
-    z-index: 1;
+  .quote-mark {
+    display: block;
+    height: 34px;
+    color: #155a60;
+    font-size: 64px;
+    font-weight: 500;
+    line-height: 1;
   }
-  .wellness-ground {
-    position: absolute;
-    top: 430px;
-    left: calc(50% - 180px);
-    width: 360px;
-    height: 60px;
-    border-radius: 50%;
-    background: #101b14;
-    filter: blur(18px);
+  .talkabo-quote p {
+    font-size: clamp(18px, 1.7vw, 25px);
+    line-height: 1.4;
+  }
+  .talkabo-quote p + p {
+    margin-top: 8px;
+    color: #3f5f62;
+    font-size: 14px;
+    line-height: 1.6;
   }
   .art-note {
     display: block;
@@ -293,18 +348,12 @@ const isCatherine = brand === 'catherine';
     color: var(--product-accent);
     font-size: 10px;
   }
-  .wellness-form .art-note {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-  }
   .building-form svg {
     width: min(100%, 520px);
     margin-inline: auto;
   }
   .product-bottom {
-    border-top: 1px solid #ffffff21;
+    border-top: 1px solid var(--product-rule);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -320,12 +369,9 @@ const isCatherine = brand === 'catherine';
     font-size: 11px;
   }
   .product-bottom .text-link > span {
-    border-color: #ffffff50;
+    border-color: var(--product-link-rule);
   }
   @media (max-width: 950px) {
-    .wellness-form {
-      transform: scale(0.85);
-    }
     .product-main {
       gap: 12px;
     }
@@ -355,30 +401,8 @@ const isCatherine = brand === 'catherine';
     .product-description {
       max-width: 100%;
     }
-    .wellness-form {
-      width: 100%;
-      height: 450px;
-      transform: none;
-      overflow: hidden;
-    }
-    .wellness-halo {
-      width: 280px;
-      height: 360px;
-      left: calc(50% - 140px);
-    }
-    .wellness-sphere {
-      width: 280px;
-      height: 280px;
-      left: calc(50% - 140px);
-      top: 90px;
-    }
-    .wellness-ground {
-      width: 280px;
-      left: calc(50% - 140px);
-      top: 330px;
-    }
-    .wellness-form .art-note {
-      bottom: 16px;
+    .talkabo-form {
+      max-width: 420px;
     }
     .building-form {
       max-width: 420px;

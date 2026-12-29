@@ -1,20 +1,26 @@
 ---
+import TalkaboBubbles from './TalkaboBubbles.astro';
 interface Props {
-  brand: 'catherine' | 'brickwise' | 'sage';
+  brand: 'talkabo' | 'brickwise' | 'sage';
 }
 const { brand } = Astro.props;
 ---
 
 <div class:list={['business-art', `business-art--${brand}`]} aria-hidden="true">
-  {brand === 'catherine' && (
+  {brand === 'talkabo' && (
     <>
-      <div class="catherine-orb">
-        <div class="orb-inner"></div>
+      <div class="talkabo-mark">
+        <TalkaboBubbles />
       </div>
-      <span class="catherine-name">
-        Catherine<span>AI</span>
-      </span>
-      <span class="art-line eyebrow">A little space for yourself.</span>
+      <img
+        class="talkabo-logo"
+        src="/images/talkabo-logo.webp"
+        alt=""
+        width="900"
+        height="203"
+        loading="lazy"
+      />
+      <span class="art-line eyebrow">Here when you need a moment.</span>
     </>
   )}
   {brand === 'brickwise' && (
@@ -67,53 +73,21 @@ const { brand } = Astro.props;
     font-size: 10px;
     letter-spacing: 0.11em;
   }
-  .business-art--catherine {
-    background: #263329;
-    color: #c6d3b8;
+  .business-art--talkabo {
+    background: radial-gradient(circle at 12% 8%, #eb7b5b38 0, transparent 78%), #fff8f0;
+    color: #155a60;
   }
-  .catherine-orb {
-    width: 210px;
-    height: 210px;
+  .talkabo-mark {
     position: absolute;
-    left: calc(50% - 105px);
-    top: 32px;
-    border-radius: 50%;
-    background: radial-gradient(
-      circle at 32% 26%,
-      #c0cfb0 0%,
-      #879c77 35%,
-      #4b6242 66%,
-      #2c3c2a 84%
-    );
-    box-shadow:
-      inset -12px -18px 25px #172b2955,
-      0 30px 46px #0a170c55;
+    width: 330px;
+    right: -96px;
+    top: -92px;
+    opacity: 0.13;
   }
-  .orb-inner {
-    position: absolute;
-    width: 180px;
-    height: 180px;
-    top: 20px;
-    left: 23px;
-    border-radius: 50%;
-    box-shadow: inset 6px 5px 20px #ffffff05;
-  }
-  .catherine-name {
+  .talkabo-logo {
     position: relative;
-    font-family: Georgia, serif;
-    font-size: clamp(36px, 3.9vw, 61px);
-    letter-spacing: -0.045em;
-    margin-top: 110px;
-    text-shadow: 0 2px 18px #19302166;
-  }
-  .catherine-name > span {
-    font-family: var(--font-sans);
-    font-size: 10px;
-    letter-spacing: 0.02em;
-    margin-left: 5px;
-    vertical-align: top;
-    position: relative;
-    top: 12px;
+    width: min(66%, 270px);
+    height: auto;
   }
   .business-art--brickwise {
     background: #2e2823;
@@ -177,9 +151,6 @@ const { brand } = Astro.props;
   @media (max-width: 740px) {
     .business-art {
       min-height: 330px;
-    }
-    .catherine-name {
-      font-size: 53px;
     }
     .brickwise-name {
       font-size: 49px;
