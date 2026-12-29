@@ -2,7 +2,7 @@
 
 An independent Astro application for the Naerix parent brand, created with Mason's web design skill. [Design direction, seed, and content decisions](DESIGN_DIRECTION.md).
 
-The original site remains in the repository root with its files unchanged. This folder is the complete version 2 application on the `v2` branch. The repository's `main` branch retains the original site at `ab3dd0ab3e8c7e5207afe8a162899b90c7cfe156`; the `v1.0.0` tag preserves that source revision. Version 2 is released as `v2.0.1` and targets **https://nextwaveaisolutions.com**. The initial launch revision is also retained as `v2.0.0`.
+The original site remains in the repository root; only its `tsconfig.json` differs from `main`, with the same settings written out in full. This folder is the complete version 2 application on the `v2` branch. The repository's `main` branch retains the original site at `ab3dd0ab3e8c7e5207afe8a162899b90c7cfe156`; the `v1.0.0` tag preserves that source revision. Version 2 was released as `v2.0.1` and is live at **https://naerix.com**. The initial launch revision is also retained as `v2.0.0`.
 
 ## Run locally
 
@@ -68,22 +68,30 @@ Verified September 10, 2026: `astro check` reported zero errors, warnings, or hi
 
 ## Deployment and rollback
 
-Cloudflare Pages project: `nextwave-ai-solutions`. This is an existing Direct Upload project; GitHub pushes alone do not deploy it. Its production branch is `v2`. Build and deploy **from this `naerix/` directory** so the original root application's Functions are not included:
+Cloudflare Worker: `nextwave-ai-solutions`, a static-assets Worker configured by [cloudflare.config.ts](cloudflare.config.ts). **Every push to `v2` builds and deploys the live site** at **https://naerix.com** through Workers Builds. Build settings, in the Cloudflare dashboard:
+
+| Setting | Value |
+| --- | --- |
+| Production branch | `v2` |
+| Root directory | `naerix` |
+| Build command | `npm run build` |
+| Deploy command | `npx cf deploy dist` |
+
+Before pushing, run the checks above, plus a deploy preview that sends nothing to Cloudflare:
 
 ```powershell
-npm.cmd ci
-npm.cmd run check
 npm.cmd run build
-npm.cmd test
-npx.cmd wrangler pages deploy dist --project-name nextwave-ai-solutions --branch v2
+npx.cmd cf deploy dist --dry-run
 ```
 
-Authenticate Wrangler through Cloudflare or a scoped local `CLOUDFLARE_API_TOKEN`. Never commit credentials. A different branch name creates a preview deployment. Both the apex and `www` domains remain attached to the existing Pages project and serve the site. Canonicals, Open Graph URLs, and the sitemap use `nextwaveaisolutions.com`. Production crawling is enabled; Cloudflare marks preview deployments with its `X-Robots-Tag: noindex` header.
+Do not add a `wrangler.jsonc`; this project uses `cloudflare.config.ts` with the `cf` CLI. The bundler also reads the `tsconfig.json` in the repository root, so that file must not extend a package: root dependencies are not installed during the Cloudflare build. Never commit credentials.
 
-The original app's `_redirects` file contains an absolute-host source rule that Cloudflare Pages does not support. Version 2 omits that ineffective rule. A future server-side `www` redirect should use a Cloudflare zone redirect rule; current deployment credentials do not grant access to this domain's zone rules. Both hostnames were verified serving the new site.
+Canonicals, Open Graph URLs, and the sitemap use `naerix.com`. Redirects from `www`, HTTP, or `nextwaveaisolutions.com` belong in Cloudflare's domain settings, not in this app.
 
-The previous live site remains available at **https://df03b93c.nextwave-ai-solutions.pages.dev** (deployment `df03b93c-da68-4602-9d7c-90c76b0e8bbe`). To restore it, open this Pages project's Deployments in Cloudflare and select **Rollback to this deployment** for that deployment. Rollback restores the deployed site without changing Git history. Keep that deployment; do not delete it. To resume version 1 development, use `main` and the original root app. The previous upload was marked dirty, so its immutable deployment is the exact live reference; the Git tag preserves the committed source baseline.
+To roll back, open the Worker's Deployments in Cloudflare and roll back to an earlier version, then revert the commit on `v2` so that the next push does not redeploy it.
+
+The earlier Cloudflare Pages project, also named `nextwave-ai-solutions`, used manual Direct Upload deployments. The version 1 site is preserved there at **https://df03b93c.nextwave-ai-solutions.pages.dev** (deployment `df03b93c-da68-4602-9d7c-90c76b0e8bbe`). Keep that deployment; do not delete it. It was uploaded from a dirty working tree, so it is the exact reference for the old live site; the `v1.0.0` tag preserves the committed source. To resume version 1 development, use `main` and the original root app.
 
 ## Later content
 
-Replace the three illustrative founder slots with approved content. Confirm and activate the proposed contact mailboxes. Extend the two product pages when their content is ready. Custom social sharing artwork and any future move to `naerix.com` remain separate work. Build output is `naerix/dist/`.
+Replace the three illustrative founder slots with approved content. Confirm and activate the proposed contact mailboxes. Extend the two product pages when their content is ready. Custom social sharing artwork remains separate work. Build output is `naerix/dist/`.
