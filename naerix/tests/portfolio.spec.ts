@@ -76,12 +76,26 @@ test('the Talkabo page links to the live product in a new tab', async ({ page })
   await expect(visit).toHaveAttribute('rel', 'noopener noreferrer');
 });
 
+test('the About page introduces Nano Espinoza in the last founder slot', async ({ page }) => {
+  await page.goto('/about/#founders');
+  const card = page.locator('.founder').last();
+  await expect(card.getByRole('heading', { name: 'Nano Espinoza' })).toBeVisible();
+  await expect(
+    card.getByText('Founding Partner & Systems Architect', { exact: true }),
+  ).toBeVisible();
+  const portrait = card.getByRole('img', { name: 'Portrait of Nano Espinoza' });
+  await portrait.scrollIntoViewIfNeeded();
+  await expect
+    .poll(() => portrait.evaluate((img) => (img as HTMLImageElement).naturalWidth))
+    .toBeGreaterThan(0);
+});
+
 test('founder and contact placeholders are clearly labeled and do not create fake functionality', async ({
   page,
 }) => {
   await page.goto('/about/#founders');
-  await expect(page.getByText('Founder name', { exact: true })).toHaveCount(3);
-  await expect(page.getByText('Biography coming soon.', { exact: true })).toHaveCount(3);
+  await expect(page.getByText('Founder name', { exact: true })).toHaveCount(2);
+  await expect(page.getByText('Biography coming soon.', { exact: true })).toHaveCount(2);
   await page.goto('/contact/');
   await expect(page.getByText('Email address coming soon', { exact: true })).toHaveCount(2);
   await expect(page.locator('a[href^="mailto:"], form, input')).toHaveCount(0);

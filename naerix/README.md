@@ -20,7 +20,7 @@ Open **http://127.0.0.1:4322**. The original root app retains its original comma
 | Route | Content |
 | --- | --- |
 | `/` | Parent-company homepage, businesses, approach, and values |
-| `/about/` | Company story, values, and clearly labeled founder placeholders |
+| `/about/` | Company story, values, and founders (two slots are still labeled placeholders) |
 | `/contact/` | Proposed contact addresses, labeled as coming soon |
 | `/talkabo/` | Talkabo product page, styled after and linking to talkabo.app (`/catherine-ai/` redirects here) |
 | `/brickwise/` | Copper facilities-management coming-soon announcement |
@@ -37,7 +37,7 @@ src/
     sections/   Hero, Businesses, Approach, Values, ComingSoon
     ui/         Arrow, Logo, BusinessArt, TalkaboBubbles
     motion/     Sculpture
-  data/         businesses.json, nav.json
+  data/         businesses.json, founders.json, nav.json
   lib/          Shared sculpture projection and geometry
   pages/        index, about, contact, talkabo, brickwise, 404
   styles/       tokens.css, global.css
@@ -94,4 +94,4 @@ The earlier Cloudflare Pages project, also named `nextwave-ai-solutions`, used m
 
 ## Later content
 
-Replace the three illustrative founder slots with approved content. Confirm and activate the proposed contact mailboxes. Extend the Brickwise page when its content is ready. Custom social sharing artwork remains separate work. Build output is `naerix/dist/`.
+Replace the two remaining founder placeholders in `src/data/founders.json` with approved content. Confirm and activate the proposed contact mailboxes. Extend the Brickwise page when its content is ready. Custom social sharing artwork remains separate work. Build output is `naerix/dist/`.

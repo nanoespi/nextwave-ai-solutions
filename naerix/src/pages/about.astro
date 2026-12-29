@@ -4,6 +4,7 @@ import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
 import Values from '../components/sections/Values.astro';
 import Arrow from '../components/ui/Arrow.astro';
+import founders from '../data/founders.json';
 ---
 
 <BaseLayout
@@ -56,24 +57,37 @@ import Arrow from '../components/ui/Arrow.astro';
             <br />
             behind the work.
           </h2>
-          <p class="body-copy">Our founder introductions are coming soon.</p>
+          <p class="body-copy">More introductions are coming soon.</p>
         </div>
       </div>
       <div class="founders-grid">
-        {[1, 2, 3].map((number) => (
+        {founders.map((founder, index) => (
           <article class="founder">
-            <div class="portrait-placeholder" aria-label="Founder portrait placeholder">
-              <span class="portrait-frame" aria-hidden="true">
-                <i></i>
-              </span>
-              <span class="eyebrow">Portrait coming soon</span>
-            </div>
+            {founder.image ? (
+              <img
+                class="portrait"
+                src={founder.image}
+                alt={`Portrait of ${founder.name}`}
+                width="960"
+                height="960"
+                loading="lazy"
+              />
+            ) : (
+              <div class="portrait-placeholder" aria-label="Founder portrait placeholder">
+                <span class="portrait-frame" aria-hidden="true">
+                  <i></i>
+                </span>
+                <span class="eyebrow">Portrait coming soon</span>
+              </div>
+            )}
             <div class="founder-heading">
-              <h3>Founder name</h3>
-              <span class="eyebrow">0{number}</span>
+              <h3>{founder.name ?? 'Founder name'}</h3>
+              <span class="eyebrow">0{index + 1}</span>
             </div>
-            <p class="eyebrow founder-role">Role to be announced</p>
-            <p class="founder-bio">Biography coming soon.</p>
+            <p class="eyebrow founder-role">{founder.role ?? 'Role to be announced'}</p>
+            {(founder.bio ?? ['Biography coming soon.']).map((paragraph) => (
+              <p class="founder-bio">{paragraph}</p>
+            ))}
           </article>
         ))}
       </div>
@@ -150,8 +164,15 @@ import Arrow from '../components/ui/Arrow.astro';
     gap: 30px;
     margin-top: 55px;
   }
+  .portrait {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border: 1px solid var(--rule);
+  }
   .portrait-placeholder {
-    height: 310px;
+    aspect-ratio: 1;
     background: #1b1e18;
     border: 1px solid var(--rule);
     display: flex;
@@ -214,7 +235,11 @@ import Arrow from '../components/ui/Arrow.astro';
   .founder-bio {
     color: var(--ink-muted);
     font-size: 13px;
+    line-height: 1.8;
     margin-top: 20px;
+  }
+  .founder-bio + .founder-bio {
+    margin-top: 14px;
   }
   .about-next {
     border-top: 1px solid var(--rule);
@@ -261,9 +286,6 @@ import Arrow from '../components/ui/Arrow.astro';
       grid-template-columns: 1fr;
       gap: 42px;
       margin-top: 35px;
-    }
-    .portrait-placeholder {
-      height: 300px;
     }
     .about-next {
       padding-block: 36px 55px;
