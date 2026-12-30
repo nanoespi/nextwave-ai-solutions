@@ -14,6 +14,7 @@ const {
 <section class="final-cta shell" aria-labelledby="final-cta-title">
   <h2 id="final-cta-title">{heading}</h2>
   <p>{body}</p>
+  <p class="final-cta-tagline">No business is too large or too small for Naerix to help.</p>
   <a class="button-link" href={assessmentHref}>
     {assessmentCta}
     <Arrow />
@@ -35,6 +36,13 @@ const {
     font-size: 16px;
     line-height: 1.8;
     color: var(--ink-muted);
+  }
+  .final-cta-tagline {
+    margin-top: 18px;
+    max-width: 640px;
+    font-size: 18px;
+    letter-spacing: -0.03em;
+    color: var(--ink);
   }
   .button-link {
     margin-top: 32px;

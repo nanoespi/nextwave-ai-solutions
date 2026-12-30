@@ -99,5 +99,23 @@
     ],
     "approach": "We'll tailor the training to the people on your team and the work they actually do.",
     "cta": "Ask about AI training"
+  },
+  {
+    "id": "personal-assistant",
+    "nav": "Personal assistant",
+    "title": "AI personal assistant",
+    "heading": "Keep your day, your inbox, and your to-do list under control.",
+    "summary": "Your own AI assistant that helps keep your day, your inbox, and your to-do list under control.",
+    "intro": "Running a business means a hundred things competing for your attention. We can set you up with a personal AI assistant that works the way you do. Text it or send a quick voice memo whenever something comes up, and it keeps track for you.",
+    "help": [
+      "A morning rundown of your calendar and top priorities",
+      "Keeping one task list across your businesses and personal life",
+      "Reminders and follow-up nudges when you are waiting on someone",
+      "Drafting emails and messages for you to review",
+      "Keeping track of deadlines, closings, and appointments",
+      "An end-of-day wrap-up so nothing slips"
+    ],
+    "approach": "You stay in control. Your assistant drafts and reminds, and nothing goes out without your OK. We set it up around your schedule and the tools you already use, and adjust it as you go.",
+    "cta": "Ask about a personal assistant"
   }
 ]
