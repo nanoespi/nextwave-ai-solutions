@@ -1,10 +1,14 @@
 ---
+import { turnstileSitekey } from '../../data/turnstile';
+
 interface Props {
   id?: string;
   compact?: boolean;
 }
 const { id = 'assessment', compact = false } = Astro.props;
 const formId = `${id}-form`;
+// Without a key the form could never be submitted, so stop the build instead.
+if (!turnstileSitekey) throw new Error('Set the Turnstile site key in src/data/turnstile.ts');
 ---
 
 <form
@@ -15,6 +19,13 @@ const formId = `${id}-form`;
   novalidate
   data-assessment-form
 >
+  <noscript>
+    <p class="form-noscript">
+      This form needs JavaScript for its security check. Email us at
+      <a href="mailto:admin@nextwaveaisolutions.com">admin@nextwaveaisolutions.com</a> instead, and
+      we'll set up your free AI assessment.
+    </p>
+  </noscript>
   <div class="form-grid">
     <label>
       <span>Your name</span>
@@ -56,6 +67,7 @@ const formId = `${id}-form`;
     </label>
   </div>
   <p class="form-note">Please don't include private customer or patient information.</p>
+  <div class="form-check" data-turnstile data-sitekey={turnstileSitekey}></div>
   <button class="button-link" type="submit">
     Get your free AI assessment
   </button>
@@ -109,6 +121,27 @@ const formId = `${id}-form`;
     font-size: 12px;
     color: var(--ink-subtle);
   }
+  .form-check {
+    min-height: 65px;
+    margin-top: 18px;
+  }
+  .form-noscript {
+    line-height: 1.8;
+    color: var(--ink-muted);
+  }
+  .form-noscript a {
+    color: var(--ink);
+    text-decoration: underline;
+    overflow-wrap: anywhere;
+  }
+  @media (scripting: none) {
+    .form-grid,
+    .form-check,
+    .form-note,
+    .assessment-form .button-link {
+      display: none;
+    }
+  }
   .assessment-form .button-link {
     margin-top: 22px;
     border: 0;
@@ -132,13 +165,57 @@ const formId = `${id}-form`;
   }
 </style>
 <script>
+  type Turnstile = {
+    render(container: HTMLElement, options: Record<string, string>): string;
+    reset(widgetId: string): void;
+  };
+  const turnstile = () => (window as Window & { turnstile?: Turnstile }).turnstile;
+
+  let turnstileScript: Promise<void> | undefined;
+  const loadTurnstile = () =>
+    (turnstileScript ??= new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+      script.async = true;
+      script.onload = () => resolve();
+      script.onerror = reject;
+      document.head.appendChild(script);
+    }));
+
   const successMessage =
     'Thanks for reaching out. We received your request and will get in touch to set up your free AI assessment.';
   const errorMessage =
     "Sorry, your request didn't go through. Please check your details and try again, or email admin@nextwaveaisolutions.com.";
+  const checkMessage =
+    "Please wait for the security check above the button, then try again. If it doesn't appear, email admin@nextwaveaisolutions.com.";
 
   document.querySelectorAll<HTMLFormElement>('[data-assessment-form]').forEach((form) => {
     const status = form.querySelector<HTMLElement>('[data-form-status]');
+    const check = form.querySelector<HTMLElement>('[data-turnstile]');
+    let widgetId: string | undefined;
+    // Load the security check only when the visitor gets near the form.
+    if (check) {
+      const observer = new IntersectionObserver(
+        async (entries) => {
+          if (!entries.some((entry) => entry.isIntersecting)) return;
+          observer.disconnect();
+          try {
+            await loadTurnstile();
+            widgetId = turnstile()?.render(check, {
+              sitekey: check.dataset.sitekey ?? '',
+              action: 'assessment',
+              theme: 'dark',
+              // The normal widget is 300px wide and would overflow the smallest phones.
+              size: check.clientWidth < 300 ? 'compact' : 'normal',
+            });
+          } catch {
+            // A blocked script is explained when the visitor submits.
+          }
+        },
+        { rootMargin: '600px' },
+      );
+      observer.observe(form);
+    }
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
       if (!status) return;
@@ -149,15 +226,31 @@ const formId = `${id}-form`;
         form.reportValidity();
         return;
       }
+      const data = new FormData(form);
+      if (!data.get('cf-turnstile-response')) {
+        status.dataset.state = 'error';
+        status.textContent = checkMessage;
+        return;
+      }
       const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]');
       if (submit) submit.disabled = true;
       try {
         const response = await fetch(form.action, {
           method: 'POST',
           headers: { Accept: 'application/json' },
-          body: new FormData(form),
+          body: data,
         });
-        const payload = (await response.json().catch(() => ({}))) as { ok?: boolean };
+        const payload = (await response.json().catch(() => ({}))) as {
+          ok?: boolean;
+          error?: string;
+        };
+        // These replies tell the visitor what to do next.
+        if ([400, 403, 429].includes(response.status) && payload.error) {
+          status.dataset.state = 'error';
+          status.textContent = payload.error;
+          status.scrollIntoView({ block: 'nearest' });
+          return;
+        }
         if (!response.ok || !payload.ok) throw new Error('request failed');
         form.reset();
         status.dataset.state = 'success';
@@ -168,6 +261,8 @@ const formId = `${id}-form`;
         status.textContent = errorMessage;
         status.scrollIntoView({ block: 'nearest' });
       } finally {
+        // Each check is good for one submission.
+        if (widgetId !== undefined) turnstile()?.reset(widgetId);
         if (submit) submit.disabled = false;
       }
     });

@@ -23,6 +23,7 @@ Open **http://127.0.0.1:4322**. The original root app retains its original comma
 | `/services/` | Service details, how it works, and common questions |
 | `/about/` | Company story, values, and founders |
 | `/contact/` | Free AI assessment form, plus the alternate address `admin@nextwaveaisolutions.com` |
+| `/contact/not-sent/` | Where a form post without JavaScript lands, with the email address |
 | `/api/assessment` | Worker endpoint that emails assessment requests |
 | `/talkabo/` | Talkabo product page, styled after and linking to talkabo.app (`/catherine-ai/` redirects here) |
 | `/brickwise/` | Copper page for the operating facilities-management business |
@@ -86,6 +87,8 @@ npx.cmd cf deploy --dry-run
 ```
 
 Do not add a `wrangler.jsonc`; this project uses `cloudflare.config.ts` with the `cf` CLI. The site now has a Worker entrypoint, so deploy with `cf deploy`, not `cf deploy dist`. The bundler also reads the `tsconfig.json` in the repository root, so that file must not extend a package: root dependencies are not installed during the Cloudflare build. Never commit credentials.
+
+The form is protected by a Turnstile check and a limit of five submissions a minute per IP address. The Turnstile widget must allow `naerix.com` and `www.naerix.com`. Its public site key lives in `src/data/turnstile.ts`, and its secret goes in the Worker secret `TURNSTILE_SECRET`. The hostnames the Worker accepts are in `cloudflare.config.ts`, so submissions from preview deployments are refused. For local work, set `PUBLIC_TURNSTILE_SITEKEY` to one of Cloudflare's test keys.
 
 Set the Worker secret `RESEND_API_KEY` before the form can send mail. In the Cloudflare dashboard, open the `nextwave-ai-solutions` Worker, then Settings, then Variables and Secrets, and add `RESEND_API_KEY`. The Resend account must allow sending from `Naerix Website <noreply@nextwaveaisolutions.com>`. Assessment requests are sent to `jeremy@tcjonesboro.com`.
 

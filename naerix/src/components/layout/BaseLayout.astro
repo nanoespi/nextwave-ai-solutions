@@ -3,10 +3,12 @@ import '../../styles/global.css';
 interface Props {
   title?: string;
   description?: string;
+  noindex?: boolean;
 }
 const {
   title = 'AI Consulting in Jonesboro, AR | Naerix',
   description = 'Naerix helps businesses in Jonesboro and Northeast Arkansas use AI to handle calls, paperwork, scheduling, and follow-ups. Get your free AI assessment.',
+  noindex = false,
 } = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const shareImage = new URL('/images/og-naerix.png', Astro.site);
@@ -32,6 +34,7 @@ const jsonLd = {
     <meta name="theme-color" content="#111210" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonicalURL} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />

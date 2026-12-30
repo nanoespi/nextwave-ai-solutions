@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../../components/layout/BaseLayout.astro';
+import Header from '../../components/layout/Header.astro';
+import Footer from '../../components/layout/Footer.astro';
+import Arrow from '../../components/ui/Arrow.astro';
+---
+
+<BaseLayout title="Your request was not sent | Naerix" noindex>
+  <div id="top"></div>
+  <Header />
+  <main id="main" tabindex="-1" class="not-sent shell">
+    <h1 class="page-heading">
+      Your request
+      <br />
+      was not sent.
+    </h1>
+    <p>
+      The form needs JavaScript for its security check. Email us at
+      <a href="mailto:admin@nextwaveaisolutions.com">admin@nextwaveaisolutions.com</a>
+      with your business name and what takes up too much of your time, and we'll set up your free AI
+      assessment.
+    </p>
+    <a class="button-link" href="/contact/">
+      Back to contact
+      <Arrow />
+    </a>
+  </main>
+  <Footer />
+</BaseLayout>
+<style>
+  .not-sent {
+    padding-block: 90px 110px;
+  }
+  h1 {
+    margin-bottom: 35px;
+  }
+  p {
+    max-width: 620px;
+    color: var(--ink-muted);
+    line-height: 1.8;
+  }
+  p a {
+    color: var(--ink);
+    text-decoration: underline;
+    overflow-wrap: anywhere;
+  }
+  .button-link {
+    margin-top: 35px;
+  }
+</style>

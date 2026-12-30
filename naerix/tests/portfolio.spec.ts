@@ -1,7 +1,15 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures';
 import AxeBuilder from '@axe-core/playwright';
 
-const pages = ['/', '/services/', '/about/', '/contact/', '/talkabo/', '/brickwise/'];
+const pages = [
+  '/',
+  '/services/',
+  '/about/',
+  '/contact/',
+  '/contact/not-sent/',
+  '/talkabo/',
+  '/brickwise/',
+];
 
 for (const path of pages) {
   test(`${path} renders accessible content across desktop, tablet, and mobile`, async ({
@@ -167,6 +175,7 @@ test('the assessment form validates and shows success or error messages', async 
   await page.goto('/contact/#assessment');
   await page.getByRole('button', { name: 'Get your free AI assessment' }).click();
   await expect(page.locator('[data-form-status]')).toContainText('required fields');
+  await expect(page.locator('[name="cf-turnstile-response"]')).toBeAttached();
 
   await page.route('**/api/assessment', async (route) => {
     await route.fulfill({
@@ -183,6 +192,10 @@ test('the assessment form validates and shows success or error messages', async 
   await page.getByRole('button', { name: 'Get your free AI assessment' }).click();
   await expect(page.locator('[data-form-status]')).toContainText('free AI assessment');
 
+  expect(await page.evaluate(() => (window as { turnstileResets?: number }).turnstileResets)).toBe(
+    1,
+  );
+
   await page.unroute('**/api/assessment');
   await page.route('**/api/assessment', async (route) => {
     await route.fulfill({
@@ -198,6 +211,25 @@ test('the assessment form validates and shows success or error messages', async 
   await page.getByLabel('What takes up too much of your time?').fill('Missed calls');
   await page.getByRole('button', { name: 'Get your free AI assessment' }).click();
   await expect(page.locator('[data-form-status]')).toContainText("didn't go through");
+
+  await page.unroute('**/api/assessment');
+  await page.route('**/api/assessment', (route) =>
+    route.fulfill({ status: 429, json: { ok: false, error: 'Too many requests.' } }),
+  );
+  await page.getByRole('button', { name: 'Get your free AI assessment' }).click();
+  await expect(page.locator('[data-form-status]')).toHaveText('Too many requests.');
+});
+
+test('the assessment form explains a blocked security check', async ({ page }) => {
+  await page.route('https://challenges.cloudflare.com/**', (route) => route.abort());
+  await page.goto('/contact/');
+  await page.getByLabel('Your name').fill('Alex Owner');
+  await page.getByLabel('Business name').fill('Example Shop');
+  await page.getByLabel('Email').fill('alex@example.com');
+  await page.getByLabel('What kind of business?').fill('Retail');
+  await page.getByLabel('What takes up too much of your time?').fill('Missed calls');
+  await page.getByRole('button', { name: 'Get your free AI assessment' }).click();
+  await expect(page.locator('[data-form-status]')).toContainText('security check');
 });
 
 test('contact offers a working email link and the footer names the legal entity', async ({
@@ -275,5 +307,9 @@ test('content and mobile navigation work without JavaScript', async ({ browser }
   await expect(mobileNav).toHaveCSS('opacity', '1');
   await mobileNav.getByRole('link', { name: /About/ }).click();
   await expect(page.getByRole('heading', { level: 1 })).toContainText('People. Expertise.');
+  await page.goto('http://127.0.0.1:4323/contact/');
+  await expect(page.locator('.form-noscript')).toBeVisible();
+  await expect(page.getByLabel('Your name')).toBeHidden();
+  await expect(page.getByRole('button', { name: 'Get your free AI assessment' })).toBeHidden();
   await context.close();
 });

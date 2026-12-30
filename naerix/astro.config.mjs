@@ -12,5 +12,5 @@ export default defineConfig({
   server: { host: '127.0.0.1', port: 4322 },
   devToolbar: { enabled: false },
   vite: { plugins: [tailwindcss()], server: { strictPort: true } },
-  integrations: [sitemap()],
+  integrations: [sitemap({ filter: (page) => !page.includes('/contact/not-sent/') })],
 });
