@@ -22,9 +22,9 @@ Open **http://127.0.0.1:4322**. The original root app retains its original comma
 | `/` | AI services homepage for Jonesboro and Northeast Arkansas businesses |
 | `/services/` | Service details, how it works, and common questions |
 | `/about/` | Company story, values, and founders |
-| `/contact/` | Contact page. A working inbox or form is not published yet. |
+| `/contact/` | Contact page with the interim address, `admin@nextwaveaisolutions.com` |
 | `/talkabo/` | Talkabo product page, styled after and linking to talkabo.app (`/catherine-ai/` redirects here) |
-| `/brickwise/` | Copper facilities-management coming-soon announcement |
+| `/brickwise/` | Copper page for the operating facilities-management business |
 | Unknown paths | Branded 404 recovery page |
 
 Jonesboro Sage links to its public domain in a new tab. Its design reference is the approved public-data library preview; its deployment is independent of this app.
@@ -95,4 +95,4 @@ The earlier Cloudflare Pages project, also named `nextwave-ai-solutions`, used m
 
 ## Later content
 
-Confirm a working contact method before adding email addresses, a form, or booking links. Extend the Brickwise page when its content is ready. Custom social sharing artwork remains separate work. Build output is `naerix/dist/`.
+Replace the interim contact address in `src/pages/contact.astro` when a permanent one is chosen. Extend the Brickwise page when its content is ready. Custom social sharing artwork remains separate work. Build output is `naerix/dist/`.

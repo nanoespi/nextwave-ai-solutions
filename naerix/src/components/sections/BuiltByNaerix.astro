@@ -34,6 +34,17 @@ import Arrow from '../ui/Arrow.astro';
       </div>
     </article>
     <article>
+      <p class="eyebrow">Now operating</p>
+      <h3>NAERIX Brickwise</h3>
+      <p>Facilities management led by people who know buildings, with AI joining the daily work.</p>
+      <div class="built-links">
+        <a class="text-link" href="/brickwise/">
+          <span>See NAERIX Brickwise</span>
+          <Arrow />
+        </a>
+      </div>
+    </article>
+    <article>
       <p class="eyebrow">Subsidiary</p>
       <h3>Jonesboro Sage</h3>
       <p>
@@ -76,7 +87,7 @@ import Arrow from '../ui/Arrow.astro';
   }
   .built-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(3, 1fr);
     gap: 24px;
   }
   .built-grid article {

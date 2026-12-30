@@ -58,7 +58,12 @@ test('homepage presents the AI services offer and product pages still work', asy
   await page.goto('/');
   await page.getByRole('link', { name: 'Learn about NAERIX Brickwise', exact: true }).click();
   await expect(page).toHaveURL(/\/brickwise\/$/);
-  await expect(page.locator('main').getByText('Coming soon', { exact: true })).toBeVisible();
+  await expect(page.locator('main').getByText('Now operating', { exact: true })).toBeVisible();
+  await expect(page.getByText(/coming soon/i)).toHaveCount(0);
+  await page.getByRole('link', { name: /Our businesses/ }).click();
+  await expect(
+    page.locator('#built-by-naerix').getByRole('heading', { name: 'NAERIX Brickwise' }),
+  ).toBeVisible();
 });
 
 test('subsidiary links use the public domain and identify their new-tab behavior', async ({
@@ -128,7 +133,9 @@ test('the About page introduces Jeremy Terrell, Mason Clark, and Nano Espinoza',
   await expect(page.getByText('03 / The founders')).toBeVisible();
 });
 
-test('contact does not invent a mailbox or form', async ({ page }) => {
+test('contact offers a working email link and the footer names the legal entity', async ({
+  page,
+}) => {
   await page.goto('/about/#founders');
   await expect(page.getByText('Founder name', { exact: true })).toHaveCount(0);
   await expect(page.getByText('Biography coming soon.', { exact: true })).toHaveCount(0);
@@ -137,7 +144,11 @@ test('contact does not invent a mailbox or form', async ({ page }) => {
   await expect(page.getByText('hello@naerix.com')).toHaveCount(0);
   await expect(page.getByText('investors@naerix.com')).toHaveCount(0);
   await expect(page.getByText(/enquir/i)).toHaveCount(0);
-  await expect(page.locator('a[href^="mailto:"], form, input')).toHaveCount(0);
+  await expect(
+    page.getByRole('link', { name: 'admin@nextwaveaisolutions.com', exact: true }),
+  ).toHaveAttribute('href', 'mailto:admin@nextwaveaisolutions.com');
+  await expect(page.locator('form, input')).toHaveCount(0);
+  await expect(page.locator('footer')).toContainText('Nextwave AI Solutions, LLC');
 });
 
 test('all internal links resolve and point to real fragment targets', async ({ page, request }) => {

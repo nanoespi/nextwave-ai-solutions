@@ -43,10 +43,10 @@ The app follows the existing languages and directory conventions: Astro static o
 ## Content decisions and intentional deferrals
 
 - Talkabo (formerly shown as Catherine AI): the look, logo, and copy follow https://talkabo.app/. The page links to the live product and repeats its "not therapy" statement. No signup form, medical claims, or pricing on this site.
-- NAERIX Brickwise: copper architectural direction, facilities-management category, coming-soon announcement. The name follows Mason's current instruction.
+- NAERIX Brickwise: copper architectural direction, facilities-management category. The business is operating; automation of its workflows is just starting. The name follows Mason's current instruction.
 - Jonesboro Sage: brand treatment informed by the approved live public-data preview. The outbound link uses `https://jonesborosage.com`; the subsidiary's own preview/domain transition remains independent of this app.
 - Three founder slots. Nano Espinoza is introduced with an approved portrait and bio; two illustrative slots remain, to be replaced with approved content or removed.
-- `hello@naerix.com` and `investors@naerix.com` are proposed placeholder addresses. They are labeled as coming soon and deliberately rendered as text until the mailboxes exist.
+- The contact page links to `admin@nextwaveaisolutions.com` as an interim address.
 - At the owner's launch instruction, production indexing is enabled. Canonical URLs and the sitemap use `https://naerix.com` (since December 28, 2026; previously `nextwaveaisolutions.com`). Cloudflare supplies the preview noindex header. Social sharing artwork and final contact information remain deferred.
 
 ## Independent advisory review
