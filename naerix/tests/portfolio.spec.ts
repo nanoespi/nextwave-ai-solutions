@@ -43,6 +43,30 @@ for (const path of pages) {
   });
 }
 
+test('email answering is part of the pitch', async ({ page }) => {
+  await page.goto('/');
+  await expect(
+    page.getByText(
+      'Naerix helps businesses in Jonesboro and Northeast Arkansas use AI to handle calls, emails, follow-ups, paperwork, and the other work that fills up your day.',
+    ),
+  ).toBeVisible();
+  await expect(
+    page.getByText(
+      "Every business has calls to return, emails to answer, paperwork to file, and details to track.",
+    ),
+  ).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Unanswered emails.' })).toBeVisible();
+
+  await page.goto('/services/#chat');
+  const chat = page.locator('#chat');
+  await expect(
+    chat.getByText(
+      'Sorting incoming email and drafting replies to common questions for your team to review and send',
+    ),
+  ).toBeVisible();
+  await expect(chat.getByText('You stay in control.')).toBeVisible();
+});
+
 test('the personal assistant service and size tagline are on the site', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { name: 'AI personal assistant' })).toBeVisible();

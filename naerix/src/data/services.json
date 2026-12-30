@@ -55,16 +55,17 @@
     "nav": "Customer service chat",
     "title": "Customer service chat",
     "heading": "Answer common questions on your website.",
-    "summary": "We can add a chat assistant to your website that answers common questions and collects customer requests for your team.",
-    "intro": "Your customers may visit your website when your office is closed, or ask your staff the same questions every day. We can set up a chat assistant that uses the information you provide.",
+    "summary": "We can add a chat assistant to your website that answers common questions and collects customer requests for your team. We can also help sort incoming email and draft replies for your team to review and send.",
+    "intro": "Your customers may visit your website when your office is closed, or ask your staff the same questions every day. We can set up a chat assistant that uses the information you provide. We can also help sort incoming email and draft replies to common questions for your team to review and send.",
     "help": [
       "Answering questions about your services, hours, location, and policies",
       "Helping visitors find the right information or service",
       "Collecting contact details when someone wants to hear from your team",
       "Helping visitors request an appointment",
+      "Sorting incoming email and drafting replies to common questions for your team to review and send",
       "Handing conversations to your staff when a question needs a person"
     ],
-    "approach": "You review the information the assistant uses, and we set limits on what it can discuss.",
+    "approach": "You stay in control. You review the information the assistant uses, drafted email replies wait for your team to send, and we set limits on what it can discuss.",
     "cta": "Ask about customer service chat"
   },
   {
