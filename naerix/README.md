@@ -22,7 +22,8 @@ Open **http://127.0.0.1:4322**. The original root app retains its original comma
 | `/` | AI services homepage for Jonesboro and Northeast Arkansas businesses |
 | `/services/` | Service details, how it works, and common questions |
 | `/about/` | Company story, values, and founders |
-| `/contact/` | Contact page with the interim address, `admin@nextwaveaisolutions.com` |
+| `/contact/` | Free AI assessment form, plus the alternate address `admin@nextwaveaisolutions.com` |
+| `/api/assessment` | Worker endpoint that emails assessment requests |
 | `/talkabo/` | Talkabo product page, styled after and linking to talkabo.app (`/catherine-ai/` redirects here) |
 | `/brickwise/` | Copper page for the operating facilities-management business |
 | Unknown paths | Branded 404 recovery page |
@@ -48,7 +49,7 @@ public/
 tests/          Playwright flow, accessibility, navigation, and motion checks
 ```
 
-Astro static output, TypeScript, Tailwind CSS v4, scoped CSS, and JSON content follow the original project conventions. Native semantic HTML handles the simple UI. No product backend, email collection, authentication, or paid service is included.
+Astro static output, TypeScript, Tailwind CSS v4, scoped CSS, and JSON content follow the original project conventions. Native semantic HTML handles the simple UI. Assessment requests post to a Cloudflare Worker route, which emails them through Resend. The Worker reads `RESEND_API_KEY` from a secret. Never commit that key.
 
 The hero sculpture visibly rotates and includes Pause/Resume controls. Reduced-motion preferences keep it static initially, with a Play control available for an explicit choice. Rendering stops when paused, offscreen, or in a hidden tab. Without JavaScript, the server-rendered artwork remains visible and static.
 
@@ -75,16 +76,18 @@ Cloudflare Worker: `nextwave-ai-solutions`, a static-assets Worker configured by
 | Production branch | `v2` |
 | Root directory | `naerix` |
 | Build command | `npm run build` |
-| Deploy command | `npx cf deploy dist` |
+| Deploy command | `npx cf deploy` |
 
 Before pushing, run the checks above, plus a deploy preview that sends nothing to Cloudflare:
 
 ```powershell
 npm.cmd run build
-npx.cmd cf deploy dist --dry-run
+npx.cmd cf deploy --dry-run
 ```
 
-Do not add a `wrangler.jsonc`; this project uses `cloudflare.config.ts` with the `cf` CLI. The bundler also reads the `tsconfig.json` in the repository root, so that file must not extend a package: root dependencies are not installed during the Cloudflare build. Never commit credentials.
+Do not add a `wrangler.jsonc`; this project uses `cloudflare.config.ts` with the `cf` CLI. The site now has a Worker entrypoint, so deploy with `cf deploy`, not `cf deploy dist`. The bundler also reads the `tsconfig.json` in the repository root, so that file must not extend a package: root dependencies are not installed during the Cloudflare build. Never commit credentials.
+
+Set the Worker secret `RESEND_API_KEY` before the form can send mail. In the Cloudflare dashboard, open the `nextwave-ai-solutions` Worker, then Settings, then Variables and Secrets, and add `RESEND_API_KEY`. The Resend account must allow sending from `Naerix Website <noreply@nextwaveaisolutions.com>`. Assessment requests are sent to `jeremy@tcjonesboro.com`.
 
 Canonicals, Open Graph URLs, and the sitemap use `naerix.com`. Redirects from `www`, HTTP, or `nextwaveaisolutions.com` belong in Cloudflare's domain settings, not in this app.
 
@@ -94,4 +97,4 @@ The earlier Cloudflare Pages project, also named `nextwave-ai-solutions`, used m
 
 ## Later content
 
-Replace the interim contact address in `src/pages/contact.astro` when a permanent one is chosen. Extend the Brickwise page when its content is ready. Custom social sharing artwork remains separate work. Build output is `naerix/dist/`.
+Keep `admin@nextwaveaisolutions.com` as the alternate contact unless a permanent address replaces it. Extend the Brickwise page when its content is ready. Build output is `naerix/dist/`.

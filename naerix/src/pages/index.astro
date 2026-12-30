@@ -3,7 +3,9 @@ import BaseLayout from '../components/layout/BaseLayout.astro';
 import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
 import Hero from '../components/sections/Hero.astro';
+import Trust from '../components/sections/Trust.astro';
 import Problem from '../components/sections/Problem.astro';
+import AssessmentForm from '../components/ui/AssessmentForm.astro';
 import WhatWeDo from '../components/sections/WhatWeDo.astro';
 import HowItWorks from '../components/sections/HowItWorks.astro';
 import AiFitsAnywhere from '../components/sections/AiFitsAnywhere.astro';
@@ -14,19 +16,36 @@ import FinalCta from '../components/sections/FinalCta.astro';
 
 <BaseLayout
   title="AI Consulting in Jonesboro, AR | Naerix"
-  description="Naerix helps businesses in Jonesboro and Northeast Arkansas use AI to handle calls, paperwork, scheduling, and follow-ups. Talk to us about AI."
+  description="Naerix helps businesses in Jonesboro and Northeast Arkansas use AI to handle calls, paperwork, scheduling, and follow-ups. Get your free AI assessment."
 >
   <div id="top"></div>
   <Header />
   <main id="main" tabindex="-1">
     <Hero />
+    <Trust />
     <Problem />
     <WhatWeDo />
     <HowItWorks />
     <AiFitsAnywhere />
     <WhyNaerix />
     <BuiltByNaerix />
+    <section id="assessment" class="home-assessment shell" aria-labelledby="home-assessment-title">
+      <p class="section-label eyebrow">Free AI assessment</p>
+      <h2 id="home-assessment-title" class="section-heading">
+        Tell us what takes up your time.
+      </h2>
+      <AssessmentForm id="home-assessment" compact />
+    </section>
     <FinalCta />
   </main>
   <Footer />
 </BaseLayout>
+<style>
+  .home-assessment {
+    padding-block: 20px 40px;
+  }
+  .home-assessment h2 {
+    margin-top: 18px;
+    max-width: 720px;
+  }
+</style>

@@ -1,11 +1,17 @@
-import type { CloudflareConfig } from 'cf/config';
+import { bindings, defineConfig } from 'cf/config';
 
-export default {
+export default defineConfig({
   worker: {
     name: 'nextwave-ai-solutions',
+    entrypoint: '@astrojs/cloudflare/entrypoints/server',
     compatibilityDate: '2026-12-17',
-    // Serve the branded 404 page for unknown paths.
-    assets: { notFoundHandling: '404-page' },
+    assets: {
+      notFoundHandling: '404-page',
+    },
+    env: {
+      ASSETS: bindings.assets(),
+      RESEND_API_KEY: bindings.secret(),
+    },
     observability: { enabled: true },
   },
-} satisfies CloudflareConfig;
+});

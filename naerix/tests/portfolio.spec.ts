@@ -145,6 +145,61 @@ test('sections, lists, and the mobile menu are not numbered', async ({ page }) =
   }
 });
 
+test('homepage trust section uses founder facts already on the site', async ({ page }) => {
+  await page.goto('/');
+  const trust = page.locator('#trust');
+  await expect(trust.getByRole('heading', { name: 'Jeremy Terrell' })).toBeVisible();
+  await expect(trust.getByText('Chicago Board of Trade')).toBeVisible();
+  await expect(trust.getByText('Google certified Data Analyst')).toBeVisible();
+  await expect(trust.getByText("Anthropic's Claude Certified Architect")).toBeVisible();
+  await expect(trust.getByText('Talkabo and Jonesboro Sage')).toBeVisible();
+  await expect(page.getByText('Get your free AI assessment').first()).toBeVisible();
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+    'content',
+    'https://naerix.com/images/og-naerix.png',
+  );
+  await expect
+    .poll(() => page.locator('script[type="application/ld+json"]').textContent())
+    .toContain('Nextwave AI Solutions, LLC');
+});
+
+test('the assessment form validates and shows success or error messages', async ({ page }) => {
+  await page.goto('/contact/#assessment');
+  await page.getByRole('button', { name: 'Get your free AI assessment' }).click();
+  await expect(page.locator('[data-form-status]')).toContainText('required fields');
+
+  await page.route('**/api/assessment', async (route) => {
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({ ok: true }),
+    });
+  });
+  await page.getByLabel('Your name').fill('Alex Owner');
+  await page.getByLabel('Business name').fill('Example Shop');
+  await page.getByLabel('Email').fill('alex@example.com');
+  await page.getByLabel('What kind of business?').fill('Retail');
+  await page.getByLabel('What takes up too much of your time?').fill('Missed calls');
+  await page.getByRole('button', { name: 'Get your free AI assessment' }).click();
+  await expect(page.locator('[data-form-status]')).toContainText('free AI assessment');
+
+  await page.unroute('**/api/assessment');
+  await page.route('**/api/assessment', async (route) => {
+    await route.fulfill({
+      status: 502,
+      contentType: 'application/json',
+      body: JSON.stringify({ ok: false }),
+    });
+  });
+  await page.getByLabel('Your name').fill('Alex Owner');
+  await page.getByLabel('Business name').fill('Example Shop');
+  await page.getByLabel('Email').fill('alex@example.com');
+  await page.getByLabel('What kind of business?').fill('Retail');
+  await page.getByLabel('What takes up too much of your time?').fill('Missed calls');
+  await page.getByRole('button', { name: 'Get your free AI assessment' }).click();
+  await expect(page.locator('[data-form-status]')).toContainText("didn't go through");
+});
+
 test('contact offers a working email link and the footer names the legal entity', async ({
   page,
 }) => {
@@ -159,7 +214,13 @@ test('contact offers a working email link and the footer names the legal entity'
   await expect(
     page.getByRole('link', { name: 'admin@nextwaveaisolutions.com', exact: true }),
   ).toHaveAttribute('href', 'mailto:admin@nextwaveaisolutions.com');
-  await expect(page.locator('form, input')).toHaveCount(0);
+  await expect(page.locator('form[data-assessment-form]')).toHaveCount(1);
+  await expect(page.getByLabel('Your name')).toBeVisible();
+  await expect(page.getByLabel('Business name')).toBeVisible();
+  await expect(page.getByLabel('Email')).toBeVisible();
+  await expect(page.getByLabel('Phone (optional)')).toBeVisible();
+  await expect(page.getByLabel('What kind of business?')).toBeVisible();
+  await expect(page.getByLabel('What takes up too much of your time?')).toBeVisible();
   await expect(page.locator('footer')).toContainText('Nextwave AI Solutions, LLC');
 });
 

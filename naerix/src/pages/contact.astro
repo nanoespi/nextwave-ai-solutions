@@ -2,13 +2,13 @@
 import BaseLayout from '../components/layout/BaseLayout.astro';
 import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
-import Arrow from '../components/ui/Arrow.astro';
+import AssessmentForm from '../components/ui/AssessmentForm.astro';
 const email = 'admin@nextwaveaisolutions.com';
 ---
 
 <BaseLayout
-  title="Talk about AI in Jonesboro, AR | Naerix"
-  description="Talk with Naerix about your business in Jonesboro or Northeast Arkansas. Tell us what's taking up your time."
+  title="Free AI Assessment in Jonesboro, AR | Naerix"
+  description="Request a free AI assessment from Naerix. Tell us about your business in Jonesboro or Northeast Arkansas and what takes up too much of your time."
 >
   <div id="top"></div>
   <Header />
@@ -16,20 +16,20 @@ const email = 'admin@nextwaveaisolutions.com';
     <section class="contact shell" aria-labelledby="contact-title">
       <p class="eyebrow contact-tagline">Expertise. Amplified.</p>
       <h1 id="contact-title" class="page-heading">
-        Let's talk about
+        Get your free
         <br />
-        <span>your business.</span>
+        <span>AI assessment.</span>
       </h1>
       <div class="contact-content">
-        <div>
+        <div id="assessment">
           <p class="contact-intro">
             Tell us a little about what you do and what's taking up too much of your time.
           </p>
-          <p class="body-copy">Email us, and we'll set up a time to talk through it.</p>
-          <a class="text-link" href="/services/">
-            <span>See how we can help</span>
-            <Arrow />
-          </a>
+          <p class="body-copy">
+            Fill out the short form. We'll get back to you to set up your free assessment. There is
+            no cost and no obligation.
+          </p>
+          <AssessmentForm />
         </div>
         <div>
           <p class="eyebrow">Email</p>
@@ -47,7 +47,10 @@ const email = 'admin@nextwaveaisolutions.com';
             </button>
             <span class="sr-only" role="status" data-copy-status></span>
           </div>
-          <p class="body-copy">Use this address for general and investor inquiries, too.</p>
+          <p class="body-copy">
+            Prefer email? Use this address for assessment requests, general questions, and investor
+            inquiries.
+          </p>
         </div>
       </div>
     </section>
@@ -72,7 +75,7 @@ const email = 'admin@nextwaveaisolutions.com';
   }
   .contact-content {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1.2fr 0.8fr;
     gap: 80px;
     border-top: 1px solid var(--rule);
     margin-top: 65px;
@@ -147,10 +150,6 @@ const email = 'admin@nextwaveaisolutions.com';
     font-size: 14px;
     margin-top: 28px;
   }
-  .text-link {
-    margin-top: 24px;
-    font-size: 12px;
-  }
   @media (max-width: 740px) {
     .contact {
       padding-block: 45px 65px;
@@ -183,7 +182,6 @@ const email = 'admin@nextwaveaisolutions.com';
         label.textContent = 'Copied';
         status.textContent = 'Email address copied.';
       } catch {
-        // Clipboard access was refused: select the address so it can be copied by hand.
         delete button.dataset.copied;
         window.getSelection()?.selectAllChildren(address);
         label.textContent = 'Selected';

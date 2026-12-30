@@ -1,0 +1,84 @@
+---
+const points = [
+  {
+    title: 'Jeremy Terrell',
+    description:
+      'More than 20 years in facilities and property operations, including the Chicago Board of Trade, the IBM complex in Owego, New York, and a MetLife headquarters in Troy, New York. He built a Jonesboro cleaning company to more than 200 employees.',
+  },
+  {
+    title: 'Mason Clark',
+    description:
+      'A Google certified Data Analyst who has spent 1000+ hours building data systems with AI for Northeast Arkansas.',
+  },
+  {
+    title: 'Nano Espinoza',
+    description:
+      "Anthropic's Claude Certified Architect certification and more than seven years in data analytics.",
+  },
+  {
+    title: 'Based in Jonesboro',
+    description: 'Naerix is local. The team has already built Talkabo and Jonesboro Sage.',
+  },
+];
+---
+
+<section id="trust" class="trust shell" aria-labelledby="trust-title" tabindex="-1">
+  <div class="trust-heading">
+    <p class="section-label eyebrow">Why owners start here</p>
+    <div>
+      <h2 id="trust-title" class="section-heading">
+        Experience from running
+        <br />
+        <span>real work, close to home.</span>
+      </h2>
+    </div>
+  </div>
+  <div class="trust-grid">
+    {points.map((point) => (
+      <article>
+        <h3>{point.title}</h3>
+        <p>{point.description}</p>
+      </article>
+    ))}
+  </div>
+</section>
+<style>
+  .trust {
+    padding-block: 70px 40px;
+  }
+  .trust-heading {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 38px;
+    padding-bottom: 28px;
+  }
+  .section-heading span {
+    color: var(--ink-subtle);
+  }
+  .trust-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 32px;
+  }
+  .trust-grid article {
+    padding: 24px 0;
+    border-top: 1px solid var(--rule);
+  }
+  h3 {
+    font-size: 20px;
+    letter-spacing: -0.03em;
+  }
+  article p {
+    margin-top: 10px;
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--ink-muted);
+  }
+  @media (max-width: 740px) {
+    .trust-heading,
+    .trust-grid {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+  }
+</style>

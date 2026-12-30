@@ -6,6 +6,7 @@ import HowItWorks from '../components/sections/HowItWorks.astro';
 import FinalCta from '../components/sections/FinalCta.astro';
 import Arrow from '../components/ui/Arrow.astro';
 import services from '../data/services.json';
+import { assessmentCta, assessmentHref } from '../data/cta';
 
 const faqs = [
   {
@@ -30,8 +31,7 @@ const faqs = [
   },
   {
     question: 'How much does it cost?',
-    answer:
-      "It depends on the work. After learning about your business, we'll give you a proposal with the scope and cost before we start.",
+    answer: 'We quote after the free assessment, based on what your business needs.',
   },
   {
     question: 'How long does setup take?',
@@ -60,8 +60,8 @@ const faqs = [
         closer look at the kinds of work we can do for businesses in Jonesboro and Northeast
         Arkansas.
       </p>
-      <a class="button-link" href="/contact/">
-        Talk to us about AI
+      <a class="button-link" href={assessmentHref}>
+        {assessmentCta}
         <Arrow />
       </a>
       <nav class="jump-links" aria-label="Service sections">
@@ -124,7 +124,7 @@ const faqs = [
 
     <FinalCta
       heading="Let's find a good place to start."
-      body="Talk to us about AI and tell us about your business."
+      body="Request your free AI assessment and tell us about your business."
     />
   </main>
   <Footer />
