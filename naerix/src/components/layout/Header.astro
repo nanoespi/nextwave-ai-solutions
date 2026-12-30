@@ -88,7 +88,7 @@ const isCurrent = (href: string) => {
     min-height: 44px;
     font-size: 12px;
     color: var(--ink-muted);
-    transition: color 160ms;
+    transition: color var(--motion-fast) var(--ease);
     white-space: nowrap;
   }
   .desktop-nav a:hover,
@@ -110,8 +110,16 @@ const isCurrent = (href: string) => {
     color: var(--surface) !important;
     font-weight: 550;
   }
+  .desktop-nav .header-cta {
+    transition:
+      background var(--motion-fast) var(--ease),
+      transform var(--motion-fast) var(--ease);
+  }
   .header-cta:hover {
     background: var(--accent);
+  }
+  .header-cta:active {
+    transform: scale(0.98);
   }
   .mobile-menu {
     display: none;
@@ -164,7 +172,7 @@ const isCurrent = (href: string) => {
       width: 20px;
       height: 1px;
       background: var(--ink);
-      transition: transform 200ms;
+      transition: transform var(--motion-base) var(--ease);
     }
     details[open] .menu-icon i:first-child {
       transform: translateY(3.5px) rotate(45deg);
@@ -181,6 +189,7 @@ const isCurrent = (href: string) => {
       background: var(--surface);
       box-shadow: 0 18px 30px #0006;
       border-bottom: 1px solid var(--rule);
+      animation: menu-in var(--motion-base) var(--ease) backwards;
     }
     .mobile-menu nav a {
       display: flex;
@@ -201,6 +210,12 @@ const isCurrent = (href: string) => {
       color: var(--ink-subtle);
       padding-top: 26px;
       font-size: 10px;
+    }
+  }
+  @keyframes menu-in {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
     }
   }
 </style>

@@ -18,4 +18,9 @@
   --page-width: 1440px;
   --gutter: clamp(24px, 4.4vw, 80px);
   --ease: cubic-bezier(0.2, 0.75, 0.25, 1);
+  --motion-fast: 160ms; /* hover and press feedback */
+  --motion-base: 240ms; /* small UI changes */
+  --motion-scene: 320ms; /* page changes */
+  --motion-arrive: 400ms; /* marking the requested section */
+  --motion-draw: 600ms; /* line drawing */
 }

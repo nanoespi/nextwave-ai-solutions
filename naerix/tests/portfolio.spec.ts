@@ -209,10 +209,10 @@ test('content and mobile navigation work without JavaScript', async ({ browser }
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   await expect(page.locator('.motion-button')).toBeHidden();
   await page.locator('summary').click();
-  await page
-    .getByRole('navigation', { name: 'Mobile navigation' })
-    .getByRole('link', { name: /About/ })
-    .click();
+  const mobileNav = page.getByRole('navigation', { name: 'Mobile navigation' });
+  // Playwright cannot wait out a CSS animation itself when JavaScript is off.
+  await expect(mobileNav).toHaveCSS('opacity', '1');
+  await mobileNav.getByRole('link', { name: /About/ }).click();
   await expect(page.getByRole('heading', { level: 1 })).toContainText('People. Expertise.');
   await context.close();
 });

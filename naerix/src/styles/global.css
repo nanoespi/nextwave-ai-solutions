@@ -88,6 +88,10 @@ summary {
   outline: 2px solid var(--accent);
   outline-offset: 6px;
 }
+/* Sections take focus only as link targets, and the arrival line already marks them. */
+section[tabindex='-1']:focus-visible {
+  outline: none;
+}
 [hidden] {
   display: none !important;
 }
@@ -107,6 +111,32 @@ summary {
 .section-label {
   color: var(--ink-muted);
 }
+/* Marks the section a visitor asked for. Absolute, so it never shifts the layout. */
+[data-arrived] .section-label {
+  position: relative;
+}
+[data-arrived] .section-label::after {
+  content: '';
+  position: absolute;
+  width: 32px;
+  height: 1px;
+  margin: 0.75em 0 0 14px;
+  background: var(--arrive-color, var(--accent));
+  transform-origin: left;
+  animation: draw-across var(--motion-arrive) var(--ease) backwards;
+}
+@keyframes draw-across {
+  from {
+    transform: scaleX(0);
+  }
+}
+@media (max-width: 480px) {
+  [data-arrived] .section-label::after {
+    left: 0;
+    top: 100%;
+    margin: 6px 0 0;
+  }
+}
 .text-link {
   display: inline-flex;
   gap: 28px;
@@ -117,9 +147,10 @@ summary {
 .text-link svg {
   width: 17px;
   height: 17px;
-  transition: transform 240ms var(--ease);
+  transition: transform var(--motion-fast) var(--ease);
 }
-.text-link:hover svg {
+.text-link:hover svg,
+.button-link:hover svg {
   transform: translate(3px, -3px);
 }
 .text-link > span:first-child {
@@ -137,16 +168,19 @@ summary {
   font-size: 13px;
   font-weight: 550;
   transition:
-    background 200ms,
-    gap 200ms;
+    background var(--motion-fast) var(--ease),
+    transform var(--motion-fast) var(--ease);
 }
 .button-link:hover {
   background: var(--accent);
-  gap: 48px;
+}
+.button-link:active {
+  transform: scale(0.98);
 }
 .button-link svg {
   width: 18px;
   height: 18px;
+  transition: transform var(--motion-fast) var(--ease);
 }
 .skip-link {
   position: fixed;
@@ -186,6 +220,34 @@ summary {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
+}
+/* Page changes: the old page wipes away to uncover the new one, which is live underneath.
+   BaseLayout keeps the new page out of the snapshot so it can be clicked right away.
+   Browsers without cross-document view transitions simply load the page. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-group(root),
+::view-transition-new(root) {
+  animation: none;
+}
+::view-transition-old(root) {
+  z-index: 1;
+  mix-blend-mode: normal;
+  animation: page-wipe var(--motion-scene) var(--ease) forwards;
+}
+@keyframes page-wipe {
+  from {
+    clip-path: inset(0);
+  }
+  to {
+    clip-path: inset(100% 0 0);
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   html {

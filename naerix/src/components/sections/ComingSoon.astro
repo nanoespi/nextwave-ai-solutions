@@ -271,12 +271,21 @@ const isTalkabo = brand === 'talkabo';
     color: #fff;
     font-size: 15px;
     font-weight: 500;
-    transition: background 250ms var(--ease);
+    transition:
+      background var(--motion-fast) var(--ease),
+      transform var(--motion-fast) var(--ease);
   }
   .talkabo-button:hover {
     background: #0f3b40;
   }
+  .talkabo-button:active {
+    transform: scale(0.98);
+  }
+  .talkabo-button:hover :global(svg) {
+    transform: translate(3px, -3px);
+  }
   .talkabo-button :global(svg) {
+    transition: transform var(--motion-fast) var(--ease);
     width: 16px;
     height: 16px;
   }

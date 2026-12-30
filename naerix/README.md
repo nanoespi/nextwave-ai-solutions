@@ -57,11 +57,10 @@ The hero sculpture visibly rotates and includes Pause/Resume controls. Reduced-m
 ```powershell
 npm.cmd run check
 npm.cmd run build
-npx.cmd playwright install chromium
 npm.cmd test
 ```
 
-Tests serve the built site on loopback port **4323**, separately from the development preview. `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` optionally selects an already-installed Chromium executable; it is not required on a normal Playwright installation.
+Tests serve the built site on loopback port **4323**, separately from the development preview. They run in your installed Google Chrome, because the Chromium bundled with Playwright 1.61 stalls after page transitions under automation. `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` optionally selects a different Chromium-based browser.
 
 The suite checks all five pages at **1440, 768, 390, and 320px**, including axe WCAG A/AA rules, horizontal overflow, console errors, internal routes and anchors, coming-soon scope, explicit placeholders, 404 recovery, keyboard navigation, pause/resume, reduced motion, and operation without JavaScript. Automated accessibility checks do not replace a screen-reader or real-device review.
 

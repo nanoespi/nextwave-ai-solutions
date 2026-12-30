@@ -1,5 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 
+const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || undefined;
+
 export default defineConfig({
   testDir: './tests',
   fullyParallel: true,
@@ -15,7 +17,10 @@ export default defineConfig({
     baseURL: 'http://127.0.0.1:4323',
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
-    launchOptions: { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || undefined },
+    // Playwright 1.61's bundled Chromium 149 stops rendering after a cross-document view
+    // transition while under automation. Installed Chrome does not.
+    channel: executablePath ? undefined : 'chrome',
+    launchOptions: { executablePath },
   },
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
 });

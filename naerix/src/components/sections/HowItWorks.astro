@@ -31,7 +31,7 @@ const steps = [
     <p class="section-label eyebrow">How it works</p>
     <div>
       <h2 id="how-it-works-title">Start with a conversation.</h2>
-      <ol>
+      <ol class="steps">
         {steps.map((step) => (
           <li>
             <h3>{step.title}</h3>
@@ -60,6 +60,7 @@ const steps = [
     gap: 38px;
   }
   .section-label {
+    --arrive-color: #4c5544;
     color: #4c5544;
     padding-top: 6px;
   }
@@ -74,8 +75,44 @@ const steps = [
     padding: 0;
   }
   li {
-    padding: 24px 0;
+    --dot-center: 38px;
+    position: relative;
+    padding: 24px 0 24px 36px;
+  }
+  li + li {
     border-top: 1px solid #b7c0aa;
+  }
+  /* A dot per step, joined by a line that shows the order. */
+  li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: calc(var(--dot-center) - 5px);
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #4c5544;
+  }
+  li:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 5px;
+    top: var(--dot-center);
+    bottom: calc(-1px - var(--dot-center));
+    width: 1px;
+    background: #4c5544;
+    transform-origin: top;
+    transition: transform calc(var(--motion-draw) / 3) linear;
+  }
+  li:nth-child(2)::after {
+    transition-delay: calc(var(--motion-draw) / 3);
+  }
+  li:nth-child(3)::after {
+    transition-delay: calc(var(--motion-draw) / 3 * 2);
+  }
+  .steps[data-pending] li::after {
+    transform: scaleY(0);
+    transition: none;
   }
   h3 {
     font-size: 22px;
@@ -109,3 +146,20 @@ const steps = [
     }
   }
 </style>
+<script>
+  // The line is complete by default; hold it back only when it can be drawn on arrival.
+  const steps = document.querySelector<HTMLElement>('.steps');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  if (steps && !reduced.matches && 'IntersectionObserver' in window) {
+    steps.dataset.pending = '';
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        delete steps.dataset.pending;
+        observer.disconnect();
+      },
+      { threshold: 0.4 },
+    );
+    observer.observe(steps);
+  }
+</script>
