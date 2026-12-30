@@ -71,7 +71,7 @@ test('the copy button copies the address and confirms it', async ({ page, contex
   await page.goto('/contact/');
   await page.getByRole('button', { name: 'Copy email address' }).click();
   await expect(page.getByRole('button', { name: 'Copied email address' })).toBeVisible();
-  await expect(page.getByRole('status')).toHaveText('Email address copied.');
+  await expect(page.locator('[data-copy-status]')).toHaveText('Email address copied.');
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
     'admin@nextwaveaisolutions.com',
   );
@@ -84,7 +84,7 @@ test('the copy button selects the address when the clipboard is refused', async 
   });
   await page.goto('/contact/');
   await page.getByRole('button', { name: 'Copy email address' }).click();
-  await expect(page.getByRole('status')).toContainText('Could not copy');
+  await expect(page.locator('[data-copy-status]')).toContainText('Could not copy');
   expect(await page.evaluate(() => getSelection()?.toString().trim())).toBe(
     'admin@nextwaveaisolutions.com',
   );

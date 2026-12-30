@@ -19,7 +19,10 @@ test('skip link moves focus into main content', async ({ page }) => {
   await expect(page.locator('main')).toBeFocused();
   await page.keyboard.press('Tab');
   await expect(
-    page.locator('main').getByRole('link', { name: 'Talk to us about AI', exact: true }).first(),
+    page
+      .locator('main')
+      .getByRole('link', { name: 'Get your free AI assessment', exact: true })
+      .first(),
   ).toBeFocused();
 });
 
@@ -63,11 +66,14 @@ test('mobile menu closes when tabbing out and on outside pointer interaction', a
   await page.goto('/');
   const menu = page.locator('.mobile-menu');
   await menu.locator('summary').click();
-  await menu.getByRole('link', { name: /Talk to us about AI/ }).focus();
+  await menu.getByRole('link', { name: /Get your free AI assessment/ }).focus();
   await page.keyboard.press('Tab');
   await expect(menu).not.toHaveAttribute('open');
   await expect(
-    page.locator('main').getByRole('link', { name: 'Talk to us about AI', exact: true }).first(),
+    page
+      .locator('main')
+      .getByRole('link', { name: 'Get your free AI assessment', exact: true })
+      .first(),
   ).toBeFocused();
   await menu.locator('summary').click();
   await page.mouse.click(20, 800);

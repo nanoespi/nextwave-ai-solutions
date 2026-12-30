@@ -1,20 +1,21 @@
 ---
 import Arrow from '../ui/Arrow.astro';
+import { assessmentCta, assessmentHref } from '../../data/cta';
 interface Props {
   heading?: string;
   body?: string;
 }
 const {
   heading = "What's one task you'd like off your plate?",
-  body = "Tell us about it. In a conversation, we'll talk through your business and see whether AI or automation could help.",
+  body = "Tell us about it. We'll get back to you to set up your free AI assessment and see whether AI or automation could help.",
 } = Astro.props;
 ---
 
 <section class="final-cta shell" aria-labelledby="final-cta-title">
   <h2 id="final-cta-title">{heading}</h2>
   <p>{body}</p>
-  <a class="button-link" href="/contact/">
-    Talk to us about AI
+  <a class="button-link" href={assessmentHref}>
+    {assessmentCta}
     <Arrow />
   </a>
 </section>

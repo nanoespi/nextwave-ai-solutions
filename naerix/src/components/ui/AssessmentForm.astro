@@ -1,0 +1,175 @@
+---
+interface Props {
+  id?: string;
+  compact?: boolean;
+}
+const { id = 'assessment', compact = false } = Astro.props;
+const formId = `${id}-form`;
+---
+
+<form
+  class:list={['assessment-form', { 'assessment-form--compact': compact }]}
+  id={formId}
+  action="/api/assessment"
+  method="post"
+  novalidate
+  data-assessment-form
+>
+  <div class="form-grid">
+    <label>
+      <span>Your name</span>
+      <input type="text" name="name" autocomplete="name" required maxlength="120" />
+    </label>
+    <label>
+      <span>Business name</span>
+      <input type="text" name="businessName" autocomplete="organization" required maxlength="160" />
+    </label>
+    <label>
+      <span>Email</span>
+      <input type="email" name="email" autocomplete="email" required maxlength="160" />
+    </label>
+    <label>
+      <span>
+        Phone <em>(optional)</em>
+      </span>
+      <input type="tel" name="phone" autocomplete="tel" maxlength="40" />
+    </label>
+    <label class="full">
+      <span>What kind of business?</span>
+      <input type="text" name="businessType" required maxlength="160" />
+    </label>
+    <label class="full">
+      <span>What takes up too much of your time?</span>
+      <textarea
+        name="timeSink"
+        required
+        maxlength="4000"
+        rows={compact ? 4 : 5}
+        placeholder="For example: returning missed calls, scheduling appointments, paperwork, following up on quotes."
+      ></textarea>
+    </label>
+  </div>
+  <div class="hp" aria-hidden="true">
+    <label>
+      Company website
+      <input type="text" name="company_website" tabindex="-1" autocomplete="off" />
+    </label>
+  </div>
+  <p class="form-note">Please don't include private customer or patient information.</p>
+  <button class="button-link" type="submit">
+    Get your free AI assessment
+  </button>
+  <p class="form-status" data-form-status role="status" aria-live="polite"></p>
+</form>
+<style>
+  .assessment-form {
+    margin-top: 28px;
+  }
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px 20px;
+  }
+  label {
+    display: grid;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--ink-muted);
+  }
+  label.full {
+    grid-column: 1 / -1;
+  }
+  label em {
+    font-style: normal;
+    color: var(--ink-subtle);
+  }
+  input,
+  textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--rule-strong);
+    background: var(--surface-raised);
+    color: var(--ink);
+    font: inherit;
+    font-size: 16px;
+  }
+  textarea {
+    resize: vertical;
+    min-height: 120px;
+  }
+  .hp {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .form-note {
+    margin-top: 16px;
+    font-size: 12px;
+    color: var(--ink-subtle);
+  }
+  .assessment-form .button-link {
+    margin-top: 22px;
+    border: 0;
+  }
+  .form-status {
+    margin-top: 16px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--ink);
+  }
+  .form-status[data-state='error'] {
+    color: #f0b4a4;
+  }
+  .form-status[data-state='success'] {
+    color: var(--accent);
+  }
+  @media (max-width: 740px) {
+    .form-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+<script>
+  const successMessage =
+    'Thanks for reaching out. We received your request and will get in touch to set up your free AI assessment.';
+  const errorMessage =
+    "Sorry, your request didn't go through. Please check your details and try again, or email admin@nextwaveaisolutions.com.";
+
+  document.querySelectorAll<HTMLFormElement>('[data-assessment-form]').forEach((form) => {
+    const status = form.querySelector<HTMLElement>('[data-form-status]');
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!status) return;
+      status.dataset.state = '';
+      if (!form.checkValidity()) {
+        status.dataset.state = 'error';
+        status.textContent = 'Please fill in the required fields with a valid email address.';
+        form.reportValidity();
+        return;
+      }
+      const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+      if (submit) submit.disabled = true;
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          headers: { Accept: 'application/json' },
+          body: new FormData(form),
+        });
+        const payload = (await response.json().catch(() => ({}))) as { ok?: boolean };
+        if (!response.ok || !payload.ok) throw new Error('request failed');
+        form.reset();
+        status.dataset.state = 'success';
+        status.textContent = successMessage;
+        status.scrollIntoView({ block: 'nearest' });
+      } catch {
+        status.dataset.state = 'error';
+        status.textContent = errorMessage;
+        status.scrollIntoView({ block: 'nearest' });
+      } finally {
+        if (submit) submit.disabled = false;
+      }
+    });
+  });
+</script>

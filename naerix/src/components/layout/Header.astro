@@ -2,6 +2,7 @@
 import Logo from '../ui/Logo.astro';
 import Arrow from '../ui/Arrow.astro';
 import nav from '../../data/nav.json';
+import { assessmentCta, assessmentHref } from '../../data/cta';
 const path = Astro.url.pathname.replace(/\/$/, '');
 const isCurrent = (href: string) => {
   if (href.includes('#')) return false;
@@ -22,8 +23,8 @@ const isCurrent = (href: string) => {
           {item.label === 'Contact' && <Arrow />}
         </a>
       ))}
-      <a class="header-cta" href="/contact/">
-        Talk to us about AI
+      <a class="header-cta" href={assessmentHref}>
+        {assessmentCta}
       </a>
     </nav>
     <details class="mobile-menu">
@@ -41,8 +42,8 @@ const isCurrent = (href: string) => {
             <Arrow />
           </a>
         ))}
-        <a class="mobile-cta" href="/contact/">
-          Talk to us about AI
+        <a class="mobile-cta" href={assessmentHref}>
+          {assessmentCta}
           <Arrow />
         </a>
         <p class="eyebrow">Expertise. Amplified.</p>

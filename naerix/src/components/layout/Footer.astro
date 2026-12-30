@@ -2,6 +2,7 @@
 import Logo from '../ui/Logo.astro';
 import Arrow from '../ui/Arrow.astro';
 import businesses from '../../data/businesses.json';
+import { assessmentCta, assessmentHref } from '../../data/cta';
 ---
 
 <footer class="site-footer">
@@ -14,8 +15,8 @@ import businesses from '../../data/businesses.json';
           <br />
           local businesses.
         </p>
-        <a class="text-link" href="/contact/">
-          <span>Talk to us about AI</span>
+        <a class="text-link" href={assessmentHref}>
+          <span>{assessmentCta}</span>
           <Arrow />
         </a>
       </div>
