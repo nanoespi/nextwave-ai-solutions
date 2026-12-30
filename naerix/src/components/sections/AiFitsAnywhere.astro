@@ -42,8 +42,9 @@ const examples = [
         If your business has work that repeats, <span>AI has a place in it.</span>
       </h2>
       <p>
-        AI isn't just for tech companies. Every business has calls to return, paperwork to file, and
-        details to track. Here's what that looks like in a few industries we know well.
+        AI isn't just for tech companies. Every business has calls to return, emails to answer,
+        paperwork to file, and details to track. Here's what that looks like in a few industries we
+        know well.
       </p>
     </div>
   </div>
@@ -71,6 +72,7 @@ const examples = [
       </article>
     ))}
   </div>
+  <p class="fits-tagline">No business is too large or too small for Naerix to help.</p>
   <p class="fits-close">
     Don't see your industry here? That's the point. Tell us how your business runs, and we'll show
     you where AI fits.
@@ -141,10 +143,16 @@ const examples = [
     line-height: 1.8;
     color: var(--ink-muted);
   }
-  .fits-close {
-    margin-top: 28px;
-    padding-top: 24px;
+  .fits-tagline {
+    margin-top: 36px;
+    padding-top: 28px;
     border-top: 1px solid var(--rule);
+    font-size: clamp(22px, 2.6vw, 32px);
+    letter-spacing: -0.04em;
+    max-width: 760px;
+  }
+  .fits-close {
+    margin-top: 16px;
     font-size: 18px;
     letter-spacing: -0.03em;
     max-width: 720px;
