@@ -1,4 +1,4 @@
-# Naerix portfolio website — version 2
+# Naerix portfolio website, version 2
 
 An independent Astro application for the Naerix parent brand, created with Mason's web design skill. [Design direction, seed, and content decisions](DESIGN_DIRECTION.md).
 
@@ -19,11 +19,12 @@ Open **http://127.0.0.1:4322**. The original root app retains its original comma
 
 | Route | Content |
 | --- | --- |
-| `/` | Parent-company homepage, businesses, approach, and values |
-| `/about/` | Company story, values, and founders (two slots are still labeled placeholders) |
-| `/contact/` | Proposed contact addresses, labeled as coming soon |
+| `/` | AI services homepage for Jonesboro and Northeast Arkansas businesses |
+| `/services/` | Service details, how it works, and common questions |
+| `/about/` | Company story, values, and founders |
+| `/contact/` | Contact page with the interim address, `admin@nextwaveaisolutions.com` |
 | `/talkabo/` | Talkabo product page, styled after and linking to talkabo.app (`/catherine-ai/` redirects here) |
-| `/brickwise/` | Copper facilities-management coming-soon announcement |
+| `/brickwise/` | Copper page for the operating facilities-management business |
 | Unknown paths | Branded 404 recovery page |
 
 Jonesboro Sage links to its public domain in a new tab. Its design reference is the approved public-data library preview; its deployment is independent of this app.
@@ -34,12 +35,12 @@ Jonesboro Sage links to its public domain in a new tab. Its design reference is 
 src/
   components/
     layout/     BaseLayout, Header, Footer
-    sections/   Hero, Businesses, Approach, Values, ComingSoon
+    sections/   Hero, Problem, WhatWeDo, HowItWorks, AiFitsAnywhere, WhyNaerix, BuiltByNaerix, FinalCta, Values, ComingSoon, Businesses, Approach
     ui/         Arrow, Logo, BusinessArt, TalkaboBubbles
     motion/     Sculpture
   data/         businesses.json, founders.json, nav.json
   lib/          Shared sculpture projection and geometry
-  pages/        index, about, contact, talkabo, brickwise, 404
+  pages/        index, services, about, contact, talkabo, brickwise, 404
   styles/       tokens.css, global.css
 public/
   fonts/        Existing licensed fonts and compressed WOFF2 copies
@@ -56,11 +57,10 @@ The hero sculpture visibly rotates and includes Pause/Resume controls. Reduced-m
 ```powershell
 npm.cmd run check
 npm.cmd run build
-npx.cmd playwright install chromium
 npm.cmd test
 ```
 
-Tests serve the built site on loopback port **4323**, separately from the development preview. `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` optionally selects an already-installed Chromium executable; it is not required on a normal Playwright installation.
+Tests serve the built site on loopback port **4323**, separately from the development preview. They run in your installed Google Chrome, because the Chromium bundled with Playwright 1.61 stalls after page transitions under automation. `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` optionally selects a different Chromium-based browser.
 
 The suite checks all five pages at **1440, 768, 390, and 320px**, including axe WCAG A/AA rules, horizontal overflow, console errors, internal routes and anchors, coming-soon scope, explicit placeholders, 404 recovery, keyboard navigation, pause/resume, reduced motion, and operation without JavaScript. Automated accessibility checks do not replace a screen-reader or real-device review.
 
@@ -94,4 +94,4 @@ The earlier Cloudflare Pages project, also named `nextwave-ai-solutions`, used m
 
 ## Later content
 
-Replace the two remaining founder placeholders in `src/data/founders.json` with approved content. Confirm and activate the proposed contact mailboxes. Extend the Brickwise page when its content is ready. Custom social sharing artwork remains separate work. Build output is `naerix/dist/`.
+Replace the interim contact address in `src/pages/contact.astro` when a permanent one is chosen. Extend the Brickwise page when its content is ready. Custom social sharing artwork remains separate work. Build output is `naerix/dist/`.

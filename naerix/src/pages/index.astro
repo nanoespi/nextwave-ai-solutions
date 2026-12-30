@@ -3,19 +3,30 @@ import BaseLayout from '../components/layout/BaseLayout.astro';
 import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
 import Hero from '../components/sections/Hero.astro';
-import Businesses from '../components/sections/Businesses.astro';
-import Approach from '../components/sections/Approach.astro';
-import Values from '../components/sections/Values.astro';
+import Problem from '../components/sections/Problem.astro';
+import WhatWeDo from '../components/sections/WhatWeDo.astro';
+import HowItWorks from '../components/sections/HowItWorks.astro';
+import AiFitsAnywhere from '../components/sections/AiFitsAnywhere.astro';
+import WhyNaerix from '../components/sections/WhyNaerix.astro';
+import BuiltByNaerix from '../components/sections/BuiltByNaerix.astro';
+import FinalCta from '../components/sections/FinalCta.astro';
 ---
 
-<BaseLayout>
+<BaseLayout
+  title="AI Consulting in Jonesboro, AR | Naerix"
+  description="Naerix helps businesses in Jonesboro and Northeast Arkansas use AI to handle calls, paperwork, scheduling, and follow-ups. Talk to us about AI."
+>
   <div id="top"></div>
   <Header />
   <main id="main" tabindex="-1">
     <Hero />
-    <Businesses />
-    <Approach />
-    <Values />
+    <Problem />
+    <WhatWeDo />
+    <HowItWorks />
+    <AiFitsAnywhere />
+    <WhyNaerix />
+    <BuiltByNaerix />
+    <FinalCta />
   </main>
   <Footer />
 </BaseLayout>

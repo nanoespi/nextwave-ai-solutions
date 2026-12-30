@@ -1,7 +1,6 @@
 [
   {
     "id": "talkabo",
-    "number": "01",
     "name": "Talkabo",
     "category": "Mental wellness",
     "type": "Software",
@@ -12,18 +11,16 @@
   },
   {
     "id": "brickwise",
-    "number": "02",
     "name": "NAERIX Brickwise",
     "category": "Facilities management",
     "type": "Services",
-    "status": "Coming soon",
+    "status": "Now operating",
     "href": "/brickwise/",
     "external": false,
     "description": "Deep facilities expertise, supported by modern technology. A considered approach to the places people depend on."
   },
   {
     "id": "sage",
-    "number": "03",
     "name": "Jonesboro Sage",
     "category": "Public knowledge",
     "type": "Data platform",

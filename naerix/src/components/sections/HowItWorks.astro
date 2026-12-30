@@ -1,0 +1,165 @@
+---
+import Arrow from '../ui/Arrow.astro';
+interface Props {
+  showButton?: boolean;
+}
+const { showButton = true } = Astro.props;
+const steps = [
+  {
+    title: "Tell us what's taking your time.",
+    description: "We'll ask about your business and where you feel you lose time.",
+  },
+  {
+    title: 'We learn how your business runs.',
+    description:
+      "We'll look at your day-to-day process and the tools you use, then suggest where AI would help and agree on the scope and cost with you before building anything.",
+  },
+  {
+    title: 'We build it and set it up.',
+    description: "We'll test the setup with you and show your team how to use it.",
+  },
+  {
+    title: 'We stay with you.',
+    description:
+      "After it's running, we'll help you adjust it as your business and your needs change.",
+  },
+];
+---
+
+<section id="how-it-works" class="how-it-works" aria-labelledby="how-it-works-title" tabindex="-1">
+  <div class="shell how-inner">
+    <p class="section-label eyebrow">How it works</p>
+    <div>
+      <h2 id="how-it-works-title">Start with a conversation.</h2>
+      <ol class="steps">
+        {steps.map((step) => (
+          <li>
+            <h3>{step.title}</h3>
+            <p>{step.description}</p>
+          </li>
+        ))}
+      </ol>
+      {showButton && (
+        <a class="button-link" href="/contact/">
+          Talk to us about AI
+          <Arrow />
+        </a>
+      )}
+    </div>
+  </div>
+</section>
+<style>
+  .how-it-works {
+    background: #d9dece;
+    color: #20251d;
+    padding-block: 95px;
+  }
+  .how-inner {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 38px;
+  }
+  .section-label {
+    --arrive-color: #4c5544;
+    color: #4c5544;
+    padding-top: 6px;
+  }
+  h2 {
+    font-size: clamp(36px, 4.45vw, 65px);
+    line-height: 1.07;
+    letter-spacing: -0.055em;
+  }
+  ol {
+    list-style: none;
+    margin: 40px 0 0;
+    padding: 0;
+  }
+  li {
+    --dot-center: 38px;
+    position: relative;
+    padding: 24px 0 24px 36px;
+  }
+  li + li {
+    border-top: 1px solid #b7c0aa;
+  }
+  /* A dot per step, joined by a line that shows the order. */
+  li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: calc(var(--dot-center) - 5px);
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #4c5544;
+  }
+  li:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 5px;
+    top: var(--dot-center);
+    bottom: calc(-1px - var(--dot-center));
+    width: 1px;
+    background: #4c5544;
+    transform-origin: top;
+    transition: transform calc(var(--motion-draw) / 3) linear;
+  }
+  li:nth-child(2)::after {
+    transition-delay: calc(var(--motion-draw) / 3);
+  }
+  li:nth-child(3)::after {
+    transition-delay: calc(var(--motion-draw) / 3 * 2);
+  }
+  .steps[data-pending] li::after {
+    transform: scaleY(0);
+    transition: none;
+  }
+  h3 {
+    font-size: 22px;
+    letter-spacing: -0.04em;
+  }
+  li p {
+    margin-top: 10px;
+    font-size: 14px;
+    line-height: 1.85;
+    max-width: 560px;
+  }
+  .button-link {
+    margin-top: 32px;
+    background: #20251d;
+    color: #efeee8;
+  }
+  .button-link:hover {
+    background: #3d4636;
+    color: #efeee8;
+  }
+  .how-it-works :global(:focus-visible) {
+    outline-color: #283223;
+  }
+  @media (max-width: 740px) {
+    .how-it-works {
+      padding-block: 62px;
+    }
+    .how-inner {
+      grid-template-columns: 1fr;
+      gap: 30px;
+    }
+  }
+</style>
+<script>
+  // The line is complete by default; hold it back only when it can be drawn on arrival.
+  const steps = document.querySelector<HTMLElement>('.steps');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  if (steps && !reduced.matches && 'IntersectionObserver' in window) {
+    steps.dataset.pending = '';
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        delete steps.dataset.pending;
+        observer.disconnect();
+      },
+      { threshold: 0.4 },
+    );
+    observer.observe(steps);
+  }
+</script>

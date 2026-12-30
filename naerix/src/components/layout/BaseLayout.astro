@@ -5,8 +5,8 @@ interface Props {
   description?: string;
 }
 const {
-  title = 'NAERIX. | Expertise. Amplified.',
-  description = 'Naerix builds and operates businesses by bringing deep industry knowledge and emerging technology together.',
+  title = 'AI Consulting in Jonesboro, AR | Naerix',
+  description = 'Naerix helps businesses in Jonesboro and Northeast Arkansas use AI to handle calls, paperwork, scheduling, and follow-ups. Talk to us about AI.',
 } = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 ---
@@ -34,11 +34,45 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
       crossorigin
     />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    <script is:inline>
+      // Must run before first paint: a page held in a transition snapshot ignores clicks.
+      window.addEventListener('pagereveal', ({ viewTransition }) => {
+        if (!viewTransition) return;
+        const { style } = document.documentElement;
+        const restore = () => style.removeProperty('view-transition-name');
+        style.setProperty('view-transition-name', 'none');
+        viewTransition.finished.then(restore, restore);
+      });
+    </script>
   </head>
   <body>
     <a class="skip-link" href="#main">
       Skip to content
     </a>
     <slot />
+    <script>
+      // Mark the section a visitor asked for once its label is actually on screen.
+      let observer: IntersectionObserver | undefined;
+      const markArrival = () => {
+        observer?.disconnect();
+        document
+          .querySelectorAll('[data-arrived]')
+          .forEach((section) => section.removeAttribute('data-arrived'));
+        const section = document.getElementById(location.hash.slice(1))?.closest('section');
+        const label = section?.querySelector('.section-label');
+        if (!section || !label || !('IntersectionObserver' in window)) return;
+        observer = new IntersectionObserver(
+          ([entry]) => {
+            if (!entry.isIntersecting) return;
+            section.setAttribute('data-arrived', '');
+            observer?.disconnect();
+          },
+          { rootMargin: '0px 0px -25% 0px' },
+        );
+        observer.observe(label);
+      };
+      window.addEventListener('hashchange', markArrival);
+      markArrival();
+    </script>
   </body>
 </html>

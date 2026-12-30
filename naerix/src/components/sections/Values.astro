@@ -29,9 +29,7 @@ const values = [
   tabindex="-1"
 >
   <div class="values-intro">
-    <p class="section-label eyebrow">
-      <span class="index">03 /</span> What we stand for
-    </p>
+    <p class="section-label eyebrow">What we stand for</p>
     <h2 class="section-heading" id="values-title">
       Our common
       <br />
@@ -39,9 +37,8 @@ const values = [
     </h2>
   </div>
   <div class="values-list">
-    {values.map((value, index) => (
+    {values.map((value) => (
       <article>
-        <span class="eyebrow">0{index + 1}</span>
         <div>
           <h3>{value.title}</h3>
           <p>{value.description}</p>
@@ -72,11 +69,6 @@ const values = [
   }
   .values-list article:last-child {
     border-bottom: 1px solid var(--rule);
-  }
-  .values-list article > .eyebrow {
-    color: var(--ink-subtle);
-    font-size: 10px;
-    padding-top: 7px;
   }
   h3 {
     font-size: 24px;

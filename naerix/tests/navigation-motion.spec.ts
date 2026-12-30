@@ -19,7 +19,7 @@ test('skip link moves focus into main content', async ({ page }) => {
   await expect(page.locator('main')).toBeFocused();
   await page.keyboard.press('Tab');
   await expect(
-    page.getByRole('link', { name: 'Explore our businesses', exact: true }),
+    page.locator('main').getByRole('link', { name: 'Talk to us about AI', exact: true }).first(),
   ).toBeFocused();
 });
 
@@ -37,22 +37,22 @@ test('mobile menu supports Escape, same-page focus, and focus transfer on resize
   await expect(menu).not.toHaveAttribute('open');
   await expect(summary).toBeFocused();
   await summary.click();
-  const businesses = page
+  const howItWorks = page
     .getByRole('navigation', { name: 'Mobile navigation' })
-    .getByRole('link', { name: /Our businesses/ });
-  await businesses.focus();
+    .getByRole('link', { name: /How it works/ });
+  await howItWorks.focus();
   await page.keyboard.press('Enter');
-  await expect(page).toHaveURL(/#businesses$/);
+  await expect(page).toHaveURL(/#how-it-works$/);
   await expect(menu).not.toHaveAttribute('open');
-  await expect(page.locator('#businesses')).toBeFocused();
+  await expect(page.locator('#how-it-works')).toBeFocused();
   await page.goto('/');
   await summary.click();
-  await businesses.focus();
+  await howItWorks.focus();
   await page.setViewportSize({ width: 1200, height: 900 });
   await expect(
     page
       .getByRole('navigation', { name: 'Main navigation' })
-      .getByRole('link', { name: 'Our businesses' }),
+      .getByRole('link', { name: 'How it works' }),
   ).toBeFocused();
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(menu).not.toHaveAttribute('open');
@@ -63,14 +63,14 @@ test('mobile menu closes when tabbing out and on outside pointer interaction', a
   await page.goto('/');
   const menu = page.locator('.mobile-menu');
   await menu.locator('summary').click();
-  await menu.getByRole('link', { name: /Contact/ }).focus();
+  await menu.getByRole('link', { name: /Talk to us about AI/ }).focus();
   await page.keyboard.press('Tab');
   await expect(menu).not.toHaveAttribute('open');
   await expect(
-    page.getByRole('link', { name: 'Explore our businesses', exact: true }),
+    page.locator('main').getByRole('link', { name: 'Talk to us about AI', exact: true }).first(),
   ).toBeFocused();
   await menu.locator('summary').click();
-  await page.mouse.click(20, 530);
+  await page.mouse.click(20, 800);
   await expect(menu).not.toHaveAttribute('open');
   expect(
     await page.locator(':focus').evaluate((element) => !!element.getClientRects().length),
@@ -88,13 +88,13 @@ test('motion can be paused and the choice survives scrolling away and back', asy
   const paused = await renderedGeometry(page);
   await waitForFrames(page);
   expect(await renderedGeometry(page)).toBe(paused);
-  await page.locator('#values').scrollIntoViewIfNeeded();
+  await page.locator('#why-naerix').scrollIntoViewIfNeeded();
   await page.locator('#hero-title').scrollIntoViewIfNeeded();
   await expect(sculpture).toHaveAttribute('data-paused', 'true');
   await page.getByRole('button', { name: 'Resume motion' }).click();
   await expect.poll(() => sculpture.getAttribute('data-paused')).toBe('false');
   await expect.poll(() => renderedGeometry(page)).not.toBe(paused);
-  await page.locator('#values').scrollIntoViewIfNeeded();
+  await page.locator('#why-naerix').scrollIntoViewIfNeeded();
   await expect.poll(() => sculpture.getAttribute('data-paused')).toBe('true');
   const offscreen = await renderedGeometry(page);
   await waitForFrames(page);

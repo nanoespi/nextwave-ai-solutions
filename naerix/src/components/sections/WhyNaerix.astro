@@ -1,0 +1,103 @@
+---
+import Arrow from '../ui/Arrow.astro';
+const reasons = [
+  {
+    title: "We're local.",
+    description: "Naerix is based in Jonesboro. You'll work with people who live and work here.",
+  },
+  {
+    title: "We've run real businesses.",
+    description:
+      'Our founding partners include Jeremy Terrell, who built a cleaning company in Jonesboro to more than 200 employees and has more than 20 years in facilities and property management. He knows what it takes to keep a local business running.',
+  },
+  {
+    title: 'Expertise first.',
+    description:
+      "We learn how your business works before we suggest a tool. If a simple fix will do the job, we'll tell you.",
+  },
+  {
+    title: 'Hands-on help.',
+    description: 'We build and set up what we recommend, and we teach your team to use it.',
+  },
+];
+---
+
+<section id="why-naerix" class="why shell" aria-labelledby="why-title" tabindex="-1">
+  <div class="why-heading">
+    <p class="section-label eyebrow">Why Naerix</p>
+    <div>
+      <h2 id="why-title" class="section-heading">
+        Your business first.
+        <br />
+        <span>The technology second.</span>
+      </h2>
+      <p>
+        You know your customers and your work better than anyone. We use that knowledge to decide
+        where AI fits.
+      </p>
+    </div>
+  </div>
+  <div class="why-list">
+    {reasons.map((reason) => (
+      <article>
+        <h3>{reason.title}</h3>
+        <p>{reason.description}</p>
+      </article>
+    ))}
+  </div>
+  <a class="text-link" href="/about/">
+    <span>Meet our team</span>
+    <Arrow />
+  </a>
+</section>
+<style>
+  .why {
+    padding-block: 40px 100px;
+  }
+  .why-heading {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 38px;
+    padding-bottom: 40px;
+  }
+  .section-label {
+    padding-top: 8px;
+  }
+  .section-heading span {
+    color: var(--ink-subtle);
+  }
+  .why-heading p:not(.section-label) {
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--ink-muted);
+    margin-top: 24px;
+    max-width: 540px;
+  }
+  .why-list article {
+    padding: 28px 0;
+    border-top: 1px solid var(--rule);
+  }
+  h3 {
+    font-size: 22px;
+    letter-spacing: -0.04em;
+  }
+  article p {
+    margin-top: 10px;
+    font-size: 14px;
+    line-height: 1.85;
+    color: var(--ink-muted);
+    max-width: 680px;
+  }
+  .text-link {
+    margin-top: 18px;
+  }
+  @media (max-width: 740px) {
+    .why {
+      padding-block: 20px 70px;
+    }
+    .why-heading {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+  }
+</style>

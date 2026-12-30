@@ -12,13 +12,13 @@ const isTalkabo = brand === 'talkabo';
   <div class="shell">
     <div class="product-top eyebrow">
       <a href="/#businesses">← Our businesses</a>
-      <span>A Naerix business / {isTalkabo ? '01' : '02'}</span>
+      <span>A Naerix business</span>
     </div>
     <div class="product-main">
       <div class="product-copy">
         <p class="status eyebrow">
           <span></span>
-          {isTalkabo ? 'Available now' : 'Coming soon'}
+          {isTalkabo ? 'Available now' : 'Now operating'}
         </p>
         <p class="product-category eyebrow">
           {isTalkabo ? 'Mental wellness' : 'Facilities management'}
@@ -59,7 +59,7 @@ const isTalkabo = brand === 'talkabo';
         <p class="product-description">
           {isTalkabo
             ? 'Talkabo is an AI you can talk to about what is on your mind, whenever you need it. A wellness tool for adults in the United States, not therapy.'
-            : 'We’re building NAERIX Brickwise, a facilities management business bringing industry knowledge and modern technology together.'}
+            : 'NAERIX Brickwise is our facilities management business, led by Jeremy Terrell. It runs on hands-on industry knowledge, and we’re now starting to automate the workflows behind it.'}
         </p>
         {isTalkabo ? (
           <a
@@ -75,7 +75,7 @@ const isTalkabo = brand === 'talkabo';
         ) : (
           <div class="announcement">
             <span class="announcement-rule"></span>
-            <p class="eyebrow">Taking shape. Stay curious.</p>
+            <p class="eyebrow">Led by people who know buildings.</p>
           </div>
         )}
       </div>
@@ -271,12 +271,21 @@ const isTalkabo = brand === 'talkabo';
     color: #fff;
     font-size: 15px;
     font-weight: 500;
-    transition: background 250ms var(--ease);
+    transition:
+      background var(--motion-fast) var(--ease),
+      transform var(--motion-fast) var(--ease);
   }
   .talkabo-button:hover {
     background: #0f3b40;
   }
+  .talkabo-button:active {
+    transform: scale(0.98);
+  }
+  .talkabo-button:hover :global(svg) {
+    transform: translate(3px, -3px);
+  }
   .talkabo-button :global(svg) {
+    transition: transform var(--motion-fast) var(--ease);
     width: 16px;
     height: 16px;
   }

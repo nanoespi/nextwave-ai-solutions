@@ -18,7 +18,7 @@ Twelve base-62 slice sums: **244, 248, 261, 205, 211, 234, 224, 286, 221, 271, 2
 
 The first five mappings are quiet atlas, compact density, humanist sans with mono, subtle rounding, and measured stagger. The seed contains 14 digits, 44 uppercase letters, and 38 lowercase letters. Its letter-heavy composition suggests an editorial interface, with compactness applied to labels and navigation rather than headline spacing. Equal first and last slice sums suggest matching header/footer anchors. The doubled `PP` and mirrored `SuS` / `VJV` suggest paired planes, repeated rules, and a form assembled from differing perspectives. These are creative associations, not objective properties of a brand.
 
-The user's preference for dark, bold architectural design governs the result. One dominant idea: **a portfolio of distinct businesses held together by a common approach**. Two supporting motifs: the assembled sculptural form and numbered editorial sections. Broad surfaces are square; subtle rounding is reserved for the softer Catherine artwork. The motion mapping is expressed through a single measured sculptural movement rather than staged hiding of page content.
+The user's preference for dark, bold architectural design governs the result. One dominant idea: **a portfolio of distinct businesses held together by a common approach**. Two supporting motifs: the assembled sculptural form and ruled editorial sections (unnumbered, at the owner's request). Broad surfaces are square; subtle rounding is reserved for the softer Catherine artwork. The motion mapping is expressed through a single measured sculptural movement rather than staged hiding of page content.
 
 ## System
 
@@ -29,6 +29,7 @@ The user's preference for dark, bold architectural design governs the result. On
 - **Geometry:** fine rules, open compositions, squared controls, no generic rounded card containers. The sculpture's faces use computed lighting shades; Brickwise's planes use material shading. Talkabo keeps the rounded speech bubbles and pill button of its own brand.
 - **Imagery:** deterministic SVG/CSS artwork and the supplied logo. No stock founder portraits, invented product screenshots, or decorative business statistics.
 - **Motion:** the sculpture's actual geometry rotates once every 32 seconds, with projection, lighting, and face ordering shared between the server and browser. Updates are capped at 30 fps; no WebGL or new runtime dependency is needed. Pause/resume cancels rendering while paused, offscreen, or in a hidden tab. Reduced-motion users receive a static default and an explicit Play control. Without JavaScript, the artwork remains static and the control stays hidden.
+- **Interface motion:** each effect has one job. Page changes wipe the old page away from a new one that is already usable (CSS cross-document view transitions); the mobile menu drops from its button; a line joins the How it works steps in order; a short line marks a section reached by link; the contact page's Copy button draws a checkmark; buttons and arrows respond to hover and press. Durations and easing are shared tokens in `tokens.css`. Reduced-motion users get the finished state immediately. No scroll-in effects on content, and the sculpture stays the only attention-grabbing motion.
 - **Responsive:** desktop side-by-side hero and three business features; stacked mobile content with native disclosure navigation. Keyboard focus survives skip navigation, fragment links, dismissal, and expansion to desktop navigation.
 - **Accessibility:** native semantic HTML, descriptive links, visible focus, focusable navigation targets, one main landmark and H1 per page, announcement text rather than nonfunctional signup controls. Automated axe checks supplement manual browser inspection.
 
@@ -43,10 +44,10 @@ The app follows the existing languages and directory conventions: Astro static o
 ## Content decisions and intentional deferrals
 
 - Talkabo (formerly shown as Catherine AI): the look, logo, and copy follow https://talkabo.app/. The page links to the live product and repeats its "not therapy" statement. No signup form, medical claims, or pricing on this site.
-- NAERIX Brickwise: copper architectural direction, facilities-management category, coming-soon announcement. The name follows Mason's current instruction.
+- NAERIX Brickwise: copper architectural direction, facilities-management category. The business is operating; automation of its workflows is just starting. The name follows Mason's current instruction.
 - Jonesboro Sage: brand treatment informed by the approved live public-data preview. The outbound link uses `https://jonesborosage.com`; the subsidiary's own preview/domain transition remains independent of this app.
 - Three founder slots. Nano Espinoza is introduced with an approved portrait and bio; two illustrative slots remain, to be replaced with approved content or removed.
-- `hello@naerix.com` and `investors@naerix.com` are proposed placeholder addresses. They are labeled as coming soon and deliberately rendered as text until the mailboxes exist.
+- The contact page links to `admin@nextwaveaisolutions.com` as an interim address.
 - At the owner's launch instruction, production indexing is enabled. Canonical URLs and the sitemap use `https://naerix.com` (since December 28, 2026; previously `nextwaveaisolutions.com`). Cloudflare supplies the preview noindex header. Social sharing artwork and final contact information remain deferred.
 
 ## Independent advisory review
