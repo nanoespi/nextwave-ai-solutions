@@ -5,9 +5,7 @@ import services from '../../data/services.json';
 
 <section id="what-we-do" class="what-we-do shell" aria-labelledby="what-we-do-title" tabindex="-1">
   <div class="what-heading">
-    <p class="section-label eyebrow">
-      <span class="index">02 /</span> What we can help with
-    </p>
+    <p class="section-label eyebrow">What we can help with</p>
     <div>
       <h2 id="what-we-do-title" class="section-heading">
         AI for the work
@@ -23,7 +21,6 @@ import services from '../../data/services.json';
   <div class="service-grid">
     {services.map((service) => (
       <article>
-        <span class="eyebrow">{service.number}</span>
         <h3>{service.title}</h3>
         <p>{service.summary}</p>
       </article>
@@ -66,12 +63,7 @@ import services from '../../data/services.json';
     padding: 28px 0 32px;
     border-top: 1px solid var(--rule-strong);
   }
-  .service-grid .eyebrow {
-    color: var(--accent);
-    font-size: 10px;
-  }
   h3 {
-    margin-top: 16px;
     font-size: 22px;
     letter-spacing: -0.04em;
   }

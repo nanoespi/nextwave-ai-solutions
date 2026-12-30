@@ -78,9 +78,7 @@ const faqs = [
         aria-labelledby={`${service.id}-title`}
         tabindex="-1"
       >
-        <p class="section-label eyebrow">
-          <span class="index">{service.number} /</span> {service.title}
-        </p>
+        <p class="section-label eyebrow">{service.title}</p>
         <h2 id={`${service.id}-title`}>{service.heading}</h2>
         <p class="service-intro">{service.intro}</p>
         <h3>What we can help with</h3>
@@ -107,12 +105,10 @@ const faqs = [
       </p>
     </section>
 
-    <HowItWorks showButton={false} index="07" />
+    <HowItWorks showButton={false} />
 
     <section class="faq shell" aria-labelledby="faq-title">
-      <p class="section-label eyebrow">
-        <span class="index">08 /</span> Common questions
-      </p>
+      <p class="section-label eyebrow">Common questions</p>
       <h2 id="faq-title" class="section-heading">
         Questions we hear often.
       </h2>

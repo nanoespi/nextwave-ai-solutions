@@ -24,9 +24,7 @@ const reasons = [
 
 <section id="why-naerix" class="why shell" aria-labelledby="why-title" tabindex="-1">
   <div class="why-heading">
-    <p class="section-label eyebrow">
-      <span class="index">05 /</span> Why Naerix
-    </p>
+    <p class="section-label eyebrow">Why Naerix</p>
     <div>
       <h2 id="why-title" class="section-heading">
         Your business first.
@@ -40,13 +38,10 @@ const reasons = [
     </div>
   </div>
   <div class="why-list">
-    {reasons.map((reason, index) => (
+    {reasons.map((reason) => (
       <article>
-        <span class="eyebrow">0{index + 1}</span>
-        <div>
-          <h3>{reason.title}</h3>
-          <p>{reason.description}</p>
-        </div>
+        <h3>{reason.title}</h3>
+        <p>{reason.description}</p>
       </article>
     ))}
   </div>
@@ -79,15 +74,8 @@ const reasons = [
     max-width: 540px;
   }
   .why-list article {
-    display: flex;
-    gap: 24px;
     padding: 28px 0;
     border-top: 1px solid var(--rule);
-  }
-  .why-list article > .eyebrow {
-    color: var(--ink-subtle);
-    font-size: 10px;
-    padding-top: 6px;
   }
   h3 {
     font-size: 22px;

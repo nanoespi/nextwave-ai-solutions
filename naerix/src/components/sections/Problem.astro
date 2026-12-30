@@ -28,9 +28,7 @@ const problems = [
 
 <section id="your-workday" class="problem shell" aria-labelledby="problem-title" tabindex="-1">
   <div class="problem-heading">
-    <p class="section-label eyebrow">
-      <span class="index">01 /</span> Your workday
-    </p>
+    <p class="section-label eyebrow">Your workday</p>
     <div>
       <h2 id="problem-title" class="section-heading">
         Sound familiar?
@@ -42,13 +40,10 @@ const problems = [
     </div>
   </div>
   <div class="problem-list">
-    {problems.map((item, index) => (
+    {problems.map((item) => (
       <article>
-        <span class="eyebrow">0{index + 1}</span>
-        <div>
-          <h3>{item.title}</h3>
-          <p>{item.description}</p>
-        </div>
+        <h3>{item.title}</h3>
+        <p>{item.description}</p>
       </article>
     ))}
   </div>
@@ -82,15 +77,8 @@ const problems = [
     gap: 0 40px;
   }
   .problem-list article {
-    display: flex;
-    gap: 22px;
     padding: 28px 0;
     border-top: 1px solid var(--rule);
-  }
-  .problem-list article > .eyebrow {
-    color: var(--ink-subtle);
-    font-size: 10px;
-    padding-top: 6px;
   }
   h3 {
     font-size: 22px;

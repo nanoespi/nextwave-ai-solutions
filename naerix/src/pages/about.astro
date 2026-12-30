@@ -15,9 +15,7 @@ import founders from '../data/founders.json';
   <Header />
   <main id="main" tabindex="-1">
     <section class="about-hero shell" aria-labelledby="about-title">
-      <p class="section-label eyebrow">
-        <span class="index">01 /</span> About Naerix
-      </p>
+      <p class="section-label eyebrow">About Naerix</p>
       <h1 id="about-title" class="page-heading">
         People. Expertise.
         <br />
@@ -44,13 +42,11 @@ import founders from '../data/founders.json';
       </div>
     </section>
     <div class="about-values">
-      <Values full index="02" />
+      <Values full />
     </div>
     <section id="founders" tabindex="-1" class="founders shell" aria-labelledby="founders-title">
       <div class="founders-heading">
-        <p class="section-label eyebrow">
-          <span class="index">03 /</span> The founders
-        </p>
+        <p class="section-label eyebrow">The founders</p>
         <div>
           <h2 id="founders-title" class="section-heading">
             The people
@@ -60,7 +56,7 @@ import founders from '../data/founders.json';
         </div>
       </div>
       <div class="founders-grid">
-        {founders.map((founder, index) => (
+        {founders.map((founder) => (
           <article class="founder">
             {founder.image ? (
               <img
@@ -79,10 +75,7 @@ import founders from '../data/founders.json';
                 <span class="eyebrow">Portrait coming soon</span>
               </div>
             )}
-            <div class="founder-heading">
-              <h3>{founder.name ?? 'Founder name'}</h3>
-              <span class="eyebrow">0{index + 1}</span>
-            </div>
+            <h3>{founder.name ?? 'Founder name'}</h3>
             <p class="eyebrow founder-role">{founder.role ?? 'Role to be announced'}</p>
             {(founder.bio ?? ['Biography coming soon.']).map((paragraph) => (
               <p class="founder-bio">{paragraph}</p>
@@ -212,19 +205,10 @@ import founders from '../data/founders.json';
     height: 7px;
     border: 1px solid #757e69;
   }
-  .founder-heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+  .founder h3 {
     margin-top: 24px;
-  }
-  .founder-heading h3 {
     font-size: 22px;
     letter-spacing: -0.04em;
-  }
-  .founder-heading > span {
-    color: var(--ink-subtle);
-    font-size: 10px;
   }
   .founder-role {
     font-size: 10px;

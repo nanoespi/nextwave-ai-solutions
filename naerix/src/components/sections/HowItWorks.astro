@@ -2,9 +2,8 @@
 import Arrow from '../ui/Arrow.astro';
 interface Props {
   showButton?: boolean;
-  index?: string;
 }
-const { showButton = true, index = '03' } = Astro.props;
+const { showButton = true } = Astro.props;
 const steps = [
   {
     title: "Tell us what's taking your time.",
@@ -29,19 +28,14 @@ const steps = [
 
 <section id="how-it-works" class="how-it-works" aria-labelledby="how-it-works-title" tabindex="-1">
   <div class="shell how-inner">
-    <p class="section-label eyebrow">
-      <span class="index">{index} /</span> How it works
-    </p>
+    <p class="section-label eyebrow">How it works</p>
     <div>
       <h2 id="how-it-works-title">Start with a conversation.</h2>
       <ol>
-        {steps.map((step, i) => (
+        {steps.map((step) => (
           <li>
-            <span class="eyebrow">0{i + 1}</span>
-            <div>
-              <h3>{step.title}</h3>
-              <p>{step.description}</p>
-            </div>
+            <h3>{step.title}</h3>
+            <p>{step.description}</p>
           </li>
         ))}
       </ol>
@@ -69,9 +63,6 @@ const steps = [
     color: #4c5544;
     padding-top: 6px;
   }
-  .section-label .index {
-    color: #4c5544;
-  }
   h2 {
     font-size: clamp(36px, 4.45vw, 65px);
     line-height: 1.07;
@@ -83,15 +74,8 @@ const steps = [
     padding: 0;
   }
   li {
-    display: flex;
-    gap: 22px;
     padding: 24px 0;
     border-top: 1px solid #b7c0aa;
-  }
-  li .eyebrow {
-    color: #4c5544;
-    font-size: 10px;
-    padding-top: 6px;
   }
   h3 {
     font-size: 22px;

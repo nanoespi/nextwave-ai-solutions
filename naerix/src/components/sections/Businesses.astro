@@ -6,9 +6,7 @@ import BusinessArt from '../ui/BusinessArt.astro';
 
 <section id="businesses" class="businesses shell" aria-labelledby="businesses-title" tabindex="-1">
   <div class="businesses-heading">
-    <p class="section-label eyebrow">
-      <span class="index">01 /</span> Our businesses
-    </p>
+    <p class="section-label eyebrow">Our businesses</p>
     <div>
       <h2 id="businesses-title" class="section-heading">
         Different fields.
@@ -25,9 +23,7 @@ import BusinessArt from '../ui/BusinessArt.astro';
     {businesses.map((b) => (
       <article class:list={['business', `business--${b.id}`]}>
         <div class="business-top eyebrow">
-          <span>
-            {b.number} / {b.category}
-          </span>
+          <span>{b.category}</span>
           <span class="status">{b.status}</span>
         </div>
         <a

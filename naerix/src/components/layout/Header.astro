@@ -35,9 +35,8 @@ const isCurrent = (href: string) => {
         </span>
       </summary>
       <nav aria-label="Mobile navigation">
-        {nav.map((item, index) => (
+        {nav.map((item) => (
           <a href={item.href}>
-            <span class="eyebrow">0{index + 1}</span>
             {item.label}
             <Arrow />
           </a>
@@ -190,10 +189,6 @@ const isCurrent = (href: string) => {
       padding-block: 18px;
       font-size: 22px;
       border-bottom: 1px solid var(--rule);
-    }
-    .mobile-menu nav a .eyebrow {
-      color: var(--ink-subtle);
-      font-size: 10px;
     }
     .mobile-menu nav :global(svg) {
       width: 18px;

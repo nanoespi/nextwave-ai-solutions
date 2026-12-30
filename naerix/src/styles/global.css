@@ -105,12 +105,7 @@ summary {
   text-transform: uppercase;
 }
 .section-label {
-  display: flex;
-  gap: 30px;
   color: var(--ink-muted);
-}
-.section-label .index {
-  color: var(--accent);
 }
 .text-link {
   display: inline-flex;

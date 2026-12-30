@@ -1,7 +1,6 @@
 [
   {
     "id": "phone",
-    "number": "01",
     "nav": "Phone help",
     "title": "AI phone and receptionist help",
     "heading": "Help with the calls you can't get to.",
@@ -19,7 +18,6 @@
   },
   {
     "id": "follow-ups",
-    "number": "02",
     "nav": "Follow-ups and booking",
     "title": "Follow-up and booking automation",
     "heading": "Keep in touch without keeping track of everything yourself.",
@@ -37,7 +35,6 @@
   },
   {
     "id": "documents",
-    "number": "03",
     "nav": "Documents and paperwork",
     "title": "Document and paperwork automation",
     "heading": "Spend less time on forms and filing.",
@@ -55,7 +52,6 @@
   },
   {
     "id": "chat",
-    "number": "04",
     "nav": "Customer service chat",
     "title": "Customer service chat",
     "heading": "Answer common questions on your website.",
@@ -73,7 +69,6 @@
   },
   {
     "id": "reporting",
-    "number": "05",
     "nav": "Reporting",
     "title": "Reports from your own data",
     "heading": "Get a clearer picture of your business.",
@@ -91,7 +86,6 @@
   },
   {
     "id": "training",
-    "number": "06",
     "nav": "AI training",
     "title": "AI training for you and your staff",
     "heading": "Help your team use AI with confidence.",

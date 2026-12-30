@@ -128,9 +128,21 @@ test('the About page introduces Jeremy Terrell, Mason Clark, and Nano Espinoza',
     .poll(() => portrait.evaluate((img) => (img as HTMLImageElement).naturalWidth))
     .toBeGreaterThan(0);
 
-  await expect(page.getByText('01 / About Naerix')).toBeVisible();
-  await expect(page.getByText('02 / What we stand for')).toBeVisible();
-  await expect(page.getByText('03 / The founders')).toBeVisible();
+  await expect(page.getByText('About Naerix', { exact: true }).first()).toBeVisible();
+  await expect(page.getByText('What we stand for', { exact: true })).toBeVisible();
+  await expect(page.getByText('The founders', { exact: true })).toBeVisible();
+});
+
+test('sections, lists, and the mobile menu are not numbered', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const path of pages) {
+    await page.goto(path);
+    await page.locator('.mobile-menu summary').click();
+    const numbered = await page
+      .locator('body')
+      .evaluate((body) => (body as HTMLElement).innerText.match(/^\s*0\d\b.*$|\/ 0\d\b/gm));
+    expect(numbered, path).toBeNull();
+  }
 });
 
 test('contact offers a working email link and the footer names the legal entity', async ({

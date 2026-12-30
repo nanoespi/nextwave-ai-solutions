@@ -18,7 +18,7 @@ Twelve base-62 slice sums: **244, 248, 261, 205, 211, 234, 224, 286, 221, 271, 2
 
 The first five mappings are quiet atlas, compact density, humanist sans with mono, subtle rounding, and measured stagger. The seed contains 14 digits, 44 uppercase letters, and 38 lowercase letters. Its letter-heavy composition suggests an editorial interface, with compactness applied to labels and navigation rather than headline spacing. Equal first and last slice sums suggest matching header/footer anchors. The doubled `PP` and mirrored `SuS` / `VJV` suggest paired planes, repeated rules, and a form assembled from differing perspectives. These are creative associations, not objective properties of a brand.
 
-The user's preference for dark, bold architectural design governs the result. One dominant idea: **a portfolio of distinct businesses held together by a common approach**. Two supporting motifs: the assembled sculptural form and numbered editorial sections. Broad surfaces are square; subtle rounding is reserved for the softer Catherine artwork. The motion mapping is expressed through a single measured sculptural movement rather than staged hiding of page content.
+The user's preference for dark, bold architectural design governs the result. One dominant idea: **a portfolio of distinct businesses held together by a common approach**. Two supporting motifs: the assembled sculptural form and ruled editorial sections (unnumbered, at the owner's request). Broad surfaces are square; subtle rounding is reserved for the softer Catherine artwork. The motion mapping is expressed through a single measured sculptural movement rather than staged hiding of page content.
 
 ## System
 

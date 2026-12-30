@@ -1,7 +1,6 @@
 [
   {
     "id": "talkabo",
-    "number": "01",
     "name": "Talkabo",
     "category": "Mental wellness",
     "type": "Software",
@@ -12,7 +11,6 @@
   },
   {
     "id": "brickwise",
-    "number": "02",
     "name": "NAERIX Brickwise",
     "category": "Facilities management",
     "type": "Services",
@@ -23,7 +21,6 @@
   },
   {
     "id": "sage",
-    "number": "03",
     "name": "Jonesboro Sage",
     "category": "Public knowledge",
     "type": "Data platform",
