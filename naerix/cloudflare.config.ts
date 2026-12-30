@@ -10,8 +10,9 @@ export default defineConfig({
     },
     env: {
       ASSETS: bindings.assets(),
-      RESEND_API_KEY: bindings.secret(),
-      TURNSTILE_SECRET: bindings.secret(),
+      // RESEND_API_KEY and TURNSTILE_SECRET are set in the dashboard. Declaring them here would
+      // block any deploy made before they exist, and the dashboard only accepts secrets once a
+      // script is deployed.
       // Hostnames whose security checks the form accepts. Never add localhost here.
       TURNSTILE_HOSTNAMES: bindings.text('naerix.com,www.naerix.com'),
       // Five form submissions a minute per visitor IP address.
